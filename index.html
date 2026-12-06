@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RigMatrix v1 - Manuel Utilisateur / User Manual</title>
+<style>
+  :root { --bg:#0f1218; --panel:#161b24; --alt:#1d2430; --bdr:#2a3444; --acc:#4ea8de; --teal:#2ec4b6; --org:#ff9f1c; --red:#e04f3e; --txt:#e6ebf2; --mut:#9aa7b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; }
+  .layout { display:flex; min-height:100vh; }
+  nav { width:275px; background:#0b0d12; border-right:1px solid var(--bdr); padding:22px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  nav h1 { font-size:1.3rem; margin:0 0 2px; color:#fff; }
+  nav .sub { font-size:0.8rem; color:var(--org); font-weight:600; margin-bottom:14px; }
+  .lang-switch { display:flex; gap:6px; margin-bottom:18px; }
+  .lang-switch button { flex:1; padding:8px; border-radius:6px; border:1px solid var(--bdr); background:var(--panel); color:var(--mut); font-weight:600; cursor:pointer; }
+  .lang-switch button.active { background:var(--acc); color:#0b0d12; border-color:var(--acc); }
+  nav a { display:block; color:var(--mut); text-decoration:none; padding:6px 10px; border-radius:6px; font-size:0.88rem; margin-bottom:2px; }
+  nav a:hover { background:var(--panel); color:#fff; }
+  main { flex:1; max-width:980px; padding:38px 48px; }
+  header.hero { background:linear-gradient(135deg,#161d29,#10151e); border:1px solid var(--acc); border-radius:12px; padding:26px 30px; margin-bottom:34px; }
+  header.hero h2 { margin:0 0 8px; font-size:1.85rem; color:#fff; }
+  header.hero p { margin:0; color:var(--mut); }
+  section { margin-bottom:42px; }
+  h3 { font-size:1.35rem; color:var(--acc); border-bottom:1px solid var(--bdr); padding-bottom:6px; margin-top:0; }
+  h4 { margin:0 0 8px; color:#fff; font-size:1.05rem; }
+  .card { background:var(--panel); border:1px solid var(--bdr); border-radius:10px; padding:18px 22px; margin:14px 0; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; background:var(--panel); border-radius:8px; overflow:hidden; }
+  th, td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--bdr); font-size:0.92rem; vertical-align:top; }
+  th { background:var(--alt); color:#fff; }
+  code, kbd { background:#0b0e14; border:1px solid var(--bdr); border-radius:4px; padding:2px 6px; font-family:monospace; font-size:0.85rem; color:var(--teal); }
+  .badge { display:inline-block; padding:2px 7px; border-radius:4px; font-size:0.76rem; font-weight:700; }
+  .b-byp { background:var(--red); color:#fff; } .b-so { background:var(--teal); color:#000; } .b-cc { background:#234561; color:#fff; }
+  .tip { border-left:4px solid var(--org); background:#1c1914; padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:0.93rem; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin-bottom:6px; }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--bdr); color:var(--mut); font-size:0.85rem; }
+  .lang-en { display:none; }
+  body.en .lang-fr { display:none; }
+  body.en .lang-en { display:block; }
+  body.en span.lang-en { display:inline; }
+  body.fr span.lang-fr { display:inline; }
+  @media (max-width:860px) { .layout{flex-direction:column;} nav{width:100%;height:auto;position:static;} main{padding:22px;} .grid-2{grid-template-columns:1fr;} }
+  @media print { body{background:#fff;color:#111;} nav{display:none;} main{max-width:100%;padding:0;} .card,table{background:#f8f9fb;border-color:#ccc;} th{background:#e9edf3;color:#111;} h3{color:#0b5394;} code,kbd{background:#eee;color:#111;border-color:#bbb;} }
+</style>
+</head>
+<body class="fr">
+<div class="layout">
+  <nav>
+    <h1>RigMatrix v1</h1>
+    <div class="sub"><span class="lang-fr">Manuel Utilisateur Officiel</span><span class="lang-en">Official User Manual</span></div>
+    <div class="lang-switch">
+      <button id="btnFr" class="active" onclick="setLang('fr')">🇫🇷 Français</button>
+      <button id="btnEn" onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+    <div class="lang-fr">
+      <a href="#s1">1. Présentation &amp; Architecture</a><a href="#s2">2. Audio, MIDI &amp; Plugins</a>
+      <a href="#s3">3. Canevas &amp; Blocs</a><a href="#s4">4. Modules Utilitaires</a>
+      <a href="#s5">5. Spillover Global (S/O)</a><a href="#s6">6. Presets, Scènes &amp; Groupes</a>
+      <a href="#s7">7. MIDI Learn &amp; Sync FAMC</a><a href="#s8">8. Live View, Accordeur &amp; BPM</a>
+      <a href="#s9">9. Sauvegarde &amp; Portabilité</a><a href="#s10">10. Raccourcis Clavier</a>
+    </div>
+    <div class="lang-en">
+      <a href="#e1">1. Overview &amp; Architecture</a><a href="#e2">2. Audio, MIDI &amp; Plugins</a>
+      <a href="#e3">3. Matrix Canvas &amp; Blocks</a><a href="#e4">4. Built-in Utility Modules</a>
+      <a href="#e5">5. Global Spillover (S/O)</a><a href="#e6">6. Presets, Scenes &amp; Groups</a>
+      <a href="#e7">7. MIDI Learn &amp; FAMC Sync</a><a href="#e8">8. Live View, Tuner &amp; BPM</a>
+      <a href="#e9">9. Saving &amp; Portability</a><a href="#e10">10. Keyboard Shortcuts</a>
+    </div>
+  </nav>
+  <main>
+      <div class="lang-fr">
+        <header class="hero">
+          <h2>RigMatrix v1 - Guide de Référence Complet</h2>
+          <p>Hôte matriciel temps réel multi-cœur pour guitaristes (macOS AU/VST3 &amp; Windows VST3), conçu pour la scène avec Spillover global inter-presets, routage libre et synchronisation bidirectionnelle FAMC.</p>
+        </header>
+        <section id="s1">
+          <h3>1. Présentation &amp; Architecture à 3 Niveaux</h3>
+          <p>RigMatrix v1 est un hôte de plugins audio et MIDI à faible latence bâti sur une matrice modulaire libre où chaque signal peut être divisé, sommé, réinjecté ou routé vers des effets globaux persistants.</p>
+          <div class="grid-2">
+            <div class="card"><h4>Niveau 1 - Le Rig (.rigmatrix)</h4><p>Conteneur maître du spectacle : <strong>128 Presets</strong>, table PC Map, préférences contrôleur et <strong>modules globaux en Spillover (S/O)</strong>.</p></div>
+            <div class="card"><h4>Niveau 2 - Le Preset (000 à 127)</h4><p>Définit les plugins instanciés, les <strong>groupes radio (Groups)</strong>, les <strong>MIDI Modifiers</strong> et héberge <strong>128 Scènes</strong> (8 en mode FAMC).</p></div>
+          </div>
+          <div class="card"><h4>Niveau 3 - La Scène (Scene 1 à 128)</h4><p>Instantané sans coupure audio mémorisant état actif/bypass, paramètres internes des plugins, gains I/O, BPM initial et câblage matriciel complet.</p></div>
+        </section>
+        <section id="s2">
+          <h3>2. Configuration Audio, MIDI &amp; Plugins</h3>
+          <ul>
+            <li><strong>Interface Audio :</strong> Pilote CoreAudio / ASIO / WASAPI, fréquence 44,1 à 192 kHz et jusqu'à <strong>16 entrées / 16 sorties physiques</strong>.</li>
+            <li><strong>Moteur Multi-CPU :</strong> Traitement parallèle multi-cœur avec équilibrage dynamique de charge à très basse latence.</li>
+            <li><strong>Modes MIDI &amp; FAMC :</strong> Standard MIDI (PC 0-127, CC canaux 1-16, MIDI Clock) ou <strong>FAMC 1:1 Sync</strong> (émulation <strong>58 blocs / 8 scènes</strong> avec retour LEDs, noms et accordeur déporté).</li>
+            <li><strong>Scanner Isolé VST3 / AU :</strong> <code>Scan VST3/AU</code> tourne dans un processus séparé (crash-proof) avec dossiers <code>Paths</code> et glisser-déposer de <code>.vst3</code> / <code>.component</code>.</li>
+          </ul>
+        </section>
+        <section id="s3">
+          <h3>3. Canevas Matriciel &amp; Contrôles des Blocs</h3>
+          <p><strong>Clic droit</strong> pour insérer un module, <code>Cmd/Ctrl + Molette</code> pour zoomer, <code>Espace</code> pour déplacer. Tirez un câble d'une sortie (<span style="color:#ff9f1c">orange</span>) vers une entrée (<span style="color:#2ec4b6">turquoise</span>) pour splitter ou sommer.</p>
+          <table>
+            <thead><tr><th>Contrôle</th><th>Fonction détaillée</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-byp">BYP</span></td><td>Active ou contourne le module (respecte groupes radio et extinction Spillover).</td></tr>
+              <tr><td><span class="badge b-so">S/O</span></td><td>Promeut le bloc en <strong>Spillover Global</strong> au niveau Rig.</td></tr>
+              <tr><td><code>EDIT</code></td><td>Ouvre l'interface du plugin avec barre rapide (<code>BYP</code>, <code>Save</code>, <code>Load</code>, <code>MIDI Learn</code>).</td></tr>
+              <tr><td><span class="badge b-cc">CC / BLK</span></td><td>Assigne un CC MIDI ou un identifiant FAMC (<code>DRV1</code>, <code>DLY1</code>, <code>REV1</code>) au Bypass.</td></tr>
+              <tr><td><code>Col / ×</code></td><td>12 couleurs personnalisées et suppression (verrouillée si <code>S/O</code> actif).</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="s4">
+          <h3>4. Modules Utilitaires Intégrés</h3>
+          <div class="grid-2">
+            <div class="card"><h4>Audio I/O (1 à 16)</h4><p>Entrées/sorties matérielles Mono ou Stéréo avec gain par scène et vumètres.</p></div>
+            <div class="card"><h4>Parallel Mixer</h4><p>Mélangeur Dry/Wet continu (0-100 %) Mono ou Stéréo sans altérer le signal direct.</p></div>
+            <div class="card"><h4>Feedback Loop</h4><p>Boucle de rétroaction sécurisée avec contrôle de réinjection et saturation douce.</p></div>
+            <div class="card"><h4>Noise Gate (Key)</h4><p>Gate rapide avec <strong>lookahead 1,5 ms</strong> et entrée sidechain <code>Key</code> filtrée (HP/LP).</p></div>
+            <div class="card"><h4>Hardware FX Loop</h4><p>Insertion de pédales analogiques ou préamplis externes avec gain Send/Return.</p></div>
+            <div class="card"><h4>MIDI Message Blocks</h4><p>Envoi automatique de listes PC/CC/Note à l'activation (ON) ou au bypass (OFF).</p></div>
+          </div>
+        </section>
+        <section id="s5">
+          <h3>5. Spillover Global (S/O) &amp; Veille CPU</h3>
+          <ul>
+            <li><strong>Promotion au niveau Rig :</strong> <span class="badge b-so">S/O</span> place le plugin en tête (<code>ID 1, 2...</code>) et le partage sur les 128 Presets.</li>
+            <li><strong>Positionnement indépendant :</strong> Chaque Preset mémorise ses coordonnées <code>(x, y)</code> et son câblage autour du bloc S/O.</li>
+            <li><strong>Queue audio &amp; Veille CPU :</strong> Entrée coupée mais sortie ouverte au bypass ; sommeil profond (<strong>0 % CPU</strong>) après <strong>500 ms sous -90 dBFS</strong>.</li>
+          </ul>
+        </section>
+        <section id="s6">
+          <h3>6. Presets, Scènes, Groupes &amp; Setlist</h3>
+          <ul>
+            <li><strong>Save Scene &amp; Scene Revert :</strong> <code>Save Scene</code> enregistre la scène active. Avec <strong>Scene Revert</strong> sur <code>ON</code>, revenir sur une scène recharge l'état sauvegardé ; sur <code>OFF</code>, vos retouches live sont conservées dans le Preset.</li>
+            <li><strong>Match Sc.1 :</strong> Recopie instantanément soit le <em>câblage matriciel</em>, soit <em>tous les réglages</em> de la Scène 1 vers la scène courante.</li>
+            <li><strong>Groups (Groupes Radio Exclusifs) :</strong> Associe plusieurs blocs (ex. 3 amplis ou 4 overdrives) : activer l'un contourne automatiquement les autres.</li>
+            <li><strong>Organize Presets :</strong> Réorganise vos 128 Presets par glisser-déposer ou remappe vos Program Changes MIDI sans casser vos numéros de scènes.</li>
+          </ul>
+        </section>
+        <section id="s7">
+          <h3>7. MIDI Learn Multi-Cibles &amp; Sync FAMC</h3>
+          <ul>
+            <li><strong>Apprentissage instantané :</strong> Ouvrez un plugin (<code>EDIT</code>), touchez un contrôle, cliquez sur <code>MIDI Learn</code> (<code>Cmd/Ctrl + M</code>) et actionnez votre contrôleur MIDI (canaux 2 à 16, avec valeurs Min/Max et inversion).</li>
+            <li><strong>Assignation FAMC Multi-Cibles :</strong> En mode FAMC, assignez plusieurs paramètres de plugins différents et boutons <span class="badge b-byp">BYP</span> sur un <strong>même identifiant FAMC</strong> (ex. <code>GEQ1</code>, <code>DRV1</code>, <code>GATE1</code>) avec synchro bidirectionnelle des LEDs.</li>
+          </ul>
+        </section>
+        <section id="s8">
+          <h3>8. Live View, Accordeur YIN &amp; Horloge BPM</h3>
+          <div class="grid-2">
+            <div class="card"><h4>Live View (Cmd/Ctrl + L)</h4><p>Vue scène à fort contraste affichant en grand format le Preset actif, la Scène courante, la grille cliquable des scènes et le tempo.</p></div>
+            <div class="card"><h4>Accordeur Chromatique YIN</h4><p>Le bouton <code>TUNER</code> active l'accordeur haute précision <strong>YIN</strong> (calibration <strong>A4 ajustable de 415 à 466 Hz</strong>) avec option Mute et affichage déporté sur pédalier FAMC.</p></div>
+          </div>
+          <div class="tip"><strong>Horloge Maître TAP &amp; MIDI Clock :</strong> Utilisez <code>TAP</code> ou saisissez un tempo entre <strong>40 et 300 BPM</strong> pour synchroniser les plugins et transmettre <strong>MIDI Clock Out</strong> aux pédales externes.</div>
+        </section>
+        <section id="s9">
+          <h3>9. Sauvegarde Atomique &amp; Portabilité macOS / Windows</h3>
+          <ul>
+            <li><strong>Sauvegarde Atomique (.rigmatrix) :</strong> Écriture via fichier temporaire puis remplacement atomique, éliminant tout risque de corruption en cas de coupure de courant.</li>
+            <li><strong>Compatibilité Croisée macOS &lt;-&gt; Windows :</strong> Conversion automatique des instances AudioUnit (AU) vers leurs équivalents <strong>VST3</strong> et vice-versa avec restauration complète des réglages.</li>
+            <li><strong>Blocs Fantômes (Ghost Blocks) :</strong> Si un plugin est temporairement absent sur une machine, un bloc fantôme transparent préserve le routage audio et sauvegarde ses paramètres.</li>
+          </ul>
+        </section>
+        <section id="s10">
+          <h3>10. Raccourcis Clavier</h3>
+          <table>
+            <thead><tr><th>Raccourci</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>Cmd / Ctrl + N</kbd></td><td>Créer un nouveau Rig vierge</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + O</kbd></td><td>Ouvrir un fichier <code>.rigmatrix</code></td></tr>
+              <tr><td><kbd>Cmd / Ctrl + S</kbd></td><td>Sauvegarder le Rig courant</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + Z</kbd></td><td>Annuler la dernière action sur le canevas (Undo)</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + R</kbd></td><td>Renommer le Preset ou la Scène sélectionnée</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + L</kbd></td><td>Activer / quitter le mode scène <strong>Live View</strong></td></tr>
+              <tr><td><kbd>Cmd / Ctrl + M</kbd></td><td>Activer / désactiver le mode <strong>MIDI Learn</strong></td></tr>
+              <tr><td><kbd>Cmd / Ctrl + Molette</kbd></td><td>Zoomer / dézoomer sur la matrice</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Fermer l'accordeur (Tuner) ou la fenêtre modale active</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <div class="lang-en">
+        <header class="hero">
+          <h2>RigMatrix v1 - Complete Reference Guide</h2>
+          <p>Real-time multi-core matrix plugin host for guitarists (macOS AU/VST3 &amp; Windows VST3), engineered for live stage performance with global inter-preset Spillover, free routing, and bidirectional FAMC synchronization.</p>
+        </header>
+        <section id="e1">
+          <h3>1. Overview &amp; 3-Level Architecture</h3>
+          <p>RigMatrix v1 is a low-latency audio and MIDI plugin host built around a free-routing modular matrix where any signal can be split, summed, fed back, or routed into persistent global effects.</p>
+          <div class="grid-2">
+            <div class="card"><h4>Level 1 - The Rig (.rigmatrix)</h4><p>Master container for your show: <strong>128 Presets</strong>, PC Map table, controller preferences, and <strong>Global Spillover (S/O) modules</strong>.</p></div>
+            <div class="card"><h4>Level 2 - The Preset (000 to 127)</h4><p>Defines loaded plugins, <strong>exclusive radio Groups</strong>, <strong>MIDI Modifiers</strong>, and hosts <strong>128 Scenes</strong> (8 in FAMC mode).</p></div>
+          </div>
+          <div class="card"><h4>Level 3 - The Scene (Scene 1 to 128)</h4><p>Gapless snapshots storing active/bypass states, internal plugin parameters, I/O gains, initial BPM, and complete matrix cable routing.</p></div>
+        </section>
+        <section id="e2">
+          <h3>2. Audio, MIDI &amp; Plugin Setup</h3>
+          <ul>
+            <li><strong>Audio Interface:</strong> CoreAudio / ASIO / WASAPI drivers, 44.1 to 192 kHz sample rates, and up to <strong>16 physical inputs / 16 physical outputs</strong>.</li>
+            <li><strong>Multi-CPU Engine:</strong> Parallel multi-core audio processing with dynamic load balancing at ultra-low latency.</li>
+            <li><strong>MIDI &amp; FAMC Modes:</strong> Standard MIDI (PC 0-127, CC channels 1-16, MIDI Clock) or <strong>FAMC 1:1 Sync</strong> (<strong>58-block / 8-scene</strong> emulation with LED feedback, names, and remote tuner).</li>
+            <li><strong>Crash-Isolated VST3 / AU Scanner:</strong> <code>Scan VST3/AU</code> runs in an isolated process with custom <code>Paths</code> and drag-and-drop for <code>.vst3</code> / <code>.component</code> bundles.</li>
+          </ul>
+        </section>
+        <section id="e3">
+          <h3>3. Matrix Canvas &amp; Block Controls</h3>
+          <p><strong>Right-click</strong> to insert modules, <code>Cmd/Ctrl + Wheel</code> to zoom, <code>Space</code> to pan. Drag cables from output ports (<span style="color:#ff9f1c">orange</span>) to input ports (<span style="color:#2ec4b6">turquoise</span>) to split or sum signals.</p>
+          <table>
+            <thead><tr><th>Control</th><th>Detailed Function</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-byp">BYP</span></td><td>Engages or bypasses the module (respects radio Groups and smooth Spillover decay).</td></tr>
+              <tr><td><span class="badge b-so">S/O</span></td><td>Promotes the block to <strong>Global Spillover</strong> at the Rig level.</td></tr>
+              <tr><td><code>EDIT</code></td><td>Opens the plugin GUI with quick-action top bar (<code>BYP</code>, <code>Save</code>, <code>Load</code>, <code>MIDI Learn</code>).</td></tr>
+              <tr><td><span class="badge b-cc">CC / BLK</span></td><td>Assigns a MIDI CC or FAMC block ID (<code>DRV1</code>, <code>DLY1</code>, <code>REV1</code>) to Bypass.</td></tr>
+              <tr><td><code>Col / ×</code></td><td>12 custom colors and delete button (locked while <code>S/O</code> is active).</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="e4">
+          <h3>4. Built-in Utility Modules</h3>
+          <div class="grid-2">
+            <div class="card"><h4>Audio I/O (1 to 16)</h4><p>Mono or Stereo hardware I/O blocks with per-scene gain trim and meters.</p></div>
+            <div class="card"><h4>Parallel Mixer</h4><p>Continuous Dry/Wet parallel blender (0-100%) in Mono or Stereo without coloring dry audio.</p></div>
+            <div class="card"><h4>Feedback Loop</h4><p>Protected feedback send/return loop with feedback amount and soft saturation.</p></div>
+            <div class="card"><h4>Noise Gate (Key)</h4><p>Fast gate with <strong>1.5 ms lookahead</strong> and filtered <code>Key</code> sidechain input (HP/LP).</p></div>
+            <div class="card"><h4>Hardware FX Loop</h4><p>Insert analog pedals or external preamps with Send/Return level compensation.</p></div>
+            <div class="card"><h4>MIDI Message Blocks</h4><p>Automatically send PC/CC/Note message lists when turned ON or bypassed (OFF).</p></div>
+          </div>
+        </section>
+        <section id="e5">
+          <h3>5. Global Spillover (S/O) &amp; CPU Sleep</h3>
+          <ul>
+            <li><strong>Rig-Level Promotion:</strong> <span class="badge b-so">S/O</span> moves the plugin to the top of the Rig (<code>ID 1, 2...</code>) across all 128 Presets.</li>
+            <li><strong>Independent Per-Preset Layout:</strong> Each Preset stores its own <code>(x, y)</code> coordinates and cable routing around the S/O block.</li>
+            <li><strong>Audio Tail &amp; CPU Sleep:</strong> Input muted while output stays open on bypass; deep sleep (<strong>0% CPU</strong>) after <strong>500 ms below -90 dBFS</strong>.</li>
+          </ul>
+        </section>
+        <section id="e6">
+          <h3>6. Presets, Scenes, Groups &amp; Setlist</h3>
+          <ul>
+            <li><strong>Save Scene &amp; Scene Revert:</strong> <code>Save Scene</code> stores the active scene. With <strong>Scene Revert</strong> <code>ON</code>, returning to a scene reloads its saved state; when <code>OFF</code>, live tweaks remain intact inside the Preset.</li>
+            <li><strong>Match Sc.1:</strong> Instantly copies either <em>matrix routing only</em> or <em>all settings</em> from Scene 1 into the current scene.</li>
+            <li><strong>Groups (Exclusive Radio Groups):</strong> Links multiple blocks (e.g., 3 amps or 4 overdrives) so engaging one automatically bypasses all others.</li>
+            <li><strong>Organize Presets:</strong> Reorders your 128 Presets via drag-and-drop or remaps MIDI Program Changes without breaking scene numbers.</li>
+          </ul>
+        </section>
+        <section id="e7">
+          <h3>7. Multi-Target MIDI Learn &amp; FAMC Sync</h3>
+          <ul>
+            <li><strong>Instant Learning:</strong> Open a plugin (<code>EDIT</code>), touch a parameter, click <code>MIDI Learn</code> (<code>Cmd/Ctrl + M</code>), and move your MIDI controller (channels 2 to 16, with Min/Max range and curve inversion).</li>
+            <li><strong>Multi-Target FAMC Assignment:</strong> In FAMC mode, assign multiple plugin parameters and <span class="badge b-byp">BYP</span> switches to the <strong>same FAMC block ID</strong> (e.g., <code>GEQ1</code>, <code>DRV1</code>, <code>GATE1</code>) with bidirectional LED sync.</li>
+          </ul>
+        </section>
+        <section id="e8">
+          <h3>8. Live View, YIN Tuner &amp; Master BPM</h3>
+          <div class="grid-2">
+            <div class="card"><h4>Live View (Cmd/Ctrl + L)</h4><p>High-contrast stage display showing oversized Preset number and name, active Scene, clickable Scene grid, and current tempo.</p></div>
+            <div class="card"><h4>YIN Chromatic Tuner</h4><p>The <code>TUNER</code> button activates a high-precision <strong>YIN</strong> chromatic tuner (adjustable <strong>A4 from 415 to 466 Hz</strong>) with output mute and remote FAMC display.</p></div>
+          </div>
+          <div class="tip"><strong>TAP Tempo &amp; MIDI Clock Master:</strong> Use <code>TAP</code> or type any tempo from <strong>40 to 300 BPM</strong> to sync tempo-aware plugins and send <strong>MIDI Clock Out</strong> to external pedals.</div>
+        </section>
+        <section id="e9">
+          <h3>9. Atomic Saving &amp; macOS / Windows Portability</h3>
+          <ul>
+            <li><strong>Atomic File Saving (.rigmatrix):</strong> Writes to a temporary file first before atomically replacing the target file, preventing corruption during a stage power loss.</li>
+            <li><strong>Cross-Platform macOS &lt;-&gt; Windows Compatibility:</strong> Automatically converts AudioUnit (AU) instances to <strong>VST3</strong> equivalents and vice versa while restoring full internal settings.</li>
+            <li><strong>Transparent Ghost Blocks:</strong> If a plugin is temporarily missing on a computer, a transparent ghost block keeps audio routing intact and preserves its saved state.</li>
+          </ul>
+        </section>
+        <section id="e10">
+          <h3>10. Keyboard Shortcuts</h3>
+          <table>
+            <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>Cmd / Ctrl + N</kbd></td><td>Create a new empty Rig</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + O</kbd></td><td>Open an existing <code>.rigmatrix</code> file</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + S</kbd></td><td>Save current Rig</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + Z</kbd></td><td>Undo last canvas action</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + R</kbd></td><td>Rename selected Preset or Scene</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + L</kbd></td><td>Toggle stage <strong>Live View</strong> mode</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + M</kbd></td><td>Toggle <strong>MIDI Learn</strong> mode</td></tr>
+              <tr><td><kbd>Cmd / Ctrl + Wheel</kbd></td><td>Zoom in / out on the matrix canvas</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Close Tuner or active modal window</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <footer>RigMatrix v1 - DoudMusic. Official Documentation (GitHub Pages &amp; PDF Ready).</footer>
+    </main>
+  </div>
+  <script>
+  function setLang(l) {
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.getElementById('btnFr').classList.toggle('active', l === 'fr');
+    document.getElementById('btnEn').classList.toggle('active', l === 'en');
+    localStorage.setItem('rm_lang', l);
+  }
+  const saved = localStorage.getItem('rm_lang');
+  if (saved === 'en' || saved === 'fr') setLang(saved);
+  </script>
+  </body>
+  </html>
+
