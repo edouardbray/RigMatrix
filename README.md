@@ -201,4 +201,4 @@ Configure via **`Preferences -> Stage Network & FOH Sync`** (UDP Port `47788`):
 ## ☕ Support the Project
 
 **RigMatrix** is developed by **DoudMusic** — *an app for guitarists, designed by a guitarist*.  
-If RigMatrix helps you on stage or in the studio, you can support development via [PayPal](https://paypal.me "DoudMusic PayPal").
+If RigMatrix helps you on stage or in the studio, you can support development via [PayPal](https://paypal.me/edouardbray).
