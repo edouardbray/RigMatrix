@@ -1,0 +1,374 @@
+========================================================================
+Request for Comments: RGMX-001                                 DoudMusic
+Category: Standards Track                         RigMatrix Architecture
+Version: 2.0                                               December 2026
+========================================================================
+
+
+       RGMX-NET v2.0: Real-Time Audio, Clock & MIDI over IP Protocol
+
+
+Status of This Memo
+
+   This document specifies the normative RGMX-NET v2.0 real-time network
+   protocol for the music performance and audio engineering community.
+   Distribution of this memo is unlimited under the terms below.
+
+Copyright and License Notice
+
+   Copyright (c) 2026 Edouard Bray (DoudMusic) / RigMatrix Architecture.
+   This work is licensed under the Creative Commons Attribution 4.0
+   International License (CC BY 4.0). To view a copy of this license,
+   visit https://creativecommons.org/licenses/by/4.0/
+
+
+------------------------------------------------------------------------
+PART I: NORMATIVE SPECIFICATION (ENGLISH)
+------------------------------------------------------------------------
+
+1. Abstract and Objectives
+
+   The RGMX-NET v2.0 protocol provides deterministic, ultra-low-latency
+   transport for musical clocks, real-time MIDI events, and bidirectional
+   multi-channel PCM/Float audio streams between multiple RigMatrix
+   instances or compatible hardware nodes over IPv4 local area networks
+   (UDP Port 47788, Little-Endian byte order).
+
+   It guarantees:
+   1. Strict cryptographic isolation between bands sharing a physical
+      network without manual IP addressing.
+   2. Zero-configuration Unicast operation over unmanaged Gigabit
+      switches (up to 8 audio Slaves, 2..8 channels).
+   3. Wired IGMP Multicast scalability up to 32 audio channels and
+      unlimited Slaves on Live Stage LANs.
+   4. Master-controlled bidirectional Slave audio return (Slave -> Master)
+      with anti-shift 8-port slice reservation against live failures.
+   5. Sample-rate mismatch detection preserving BPM clock and MIDI while
+      suppressing incompatible audio streams.
+
+
+2. Security, Isolation & Cryptographic Authentication
+
+2.1. Group Identifier Derivation (Band SSID + Passphrase)
+
+   Each group is defined by a UTF-8 (SSID, Passphrase) pair:
+   - Public group hash (64-bit, transmitted in every header):
+     bandHash = SipHash-2-4(0x52474D5842414E44, 0x4C49564553594E43,
+                            UTF8(SSID + ":" + Passphrase))
+   - Local secret key (64-bit, never transmitted over the wire):
+     bandSecret = SipHash-2-4(0x5345435245544B45, 0x5952474D5850534B,
+                              UTF8("SEC:" + SSID + ":" + Passphrase))
+
+2.2. Ephemeral Session Keys and Packet Integrity
+
+   Upon each Master election, a random 64-bit sessionToken is generated
+   and the monotonic 32-bit masterEpoch counter is incremented:
+     K0 = SipHash-2-4(bandSecret, 0x13579BDF2468ACE0,
+                      [sessionToken || masterEpoch])
+     K1 = SipHash-2-4(0x0ECA8642FDB97531, bandSecret,
+                      [sessionToken || masterEpoch])
+
+   Every UDP datagram is authenticated end-to-end using SipHash-2-4(K0,
+   K1) with sipTag zeroed prior to calculation. Replay protection enforces
+   strict monotonic sequence numbers on CLOCK_SYNC (pktType = 2) and a
+   64-bit sliding replay window on data packets (pktType = 3, 4).
+3. UDP Wire Formats (MTU <= 1480 Bytes, Little-Endian)
+
+3.1. Common Packet Header (40 Bytes)
+
+    0                   1                   2                   3
+    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                    magic (0x584D4752 "RGMX")                  |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |    pktType    |     flags     |         payloadBytes          |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                       bandHash (64-bit)                       |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                     sessionToken (64-bit)                     |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                        seqNum (64-bit)                        |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                        sipTag (64-bit)                        |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   - pktType: 2=CLOCK_SYNC, 3=MIDI_EVENT, 4=MASTER_AUDIO,
+              5=SLAVE_HELLO, 6=SLAVE_RETURN_AUDIO.
+   - flags:   For pktType=2: bit0=ClickActive, bit1=MulticastActive.
+              For pktType=4/6: total active bus channel count (2..32).
+   - seqNum:  Monotonic packet sequence number (or Slave nodeUUID for
+              pktType=5 and pktType=6).
+
+3.2. CLOCK_SYNC Payload (pktType = 2, 128 Bytes)
+
+    0                   1                   2                   3
+    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                       nodeUUID (64-bit)                       |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                      masterEpoch (32-bit)                     |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |         masterPriority        |          timeSigDen           |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |          timeSigNum           |        activeChannels         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                         bpm (float64)                         |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                      sampleRate (float64)                     |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                      beatPhase (float64)                      |
+   |                                                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                      beatIndex (32-bit)                       |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                     resetCounter (32-bit)                     |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |                   masterName (24 Bytes UTF-8)                 |
+   |                        (6 x 32-bit words)                     |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |   bitDepth    | transportMode |  grantCount   |  reservedPad  |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   |           grants[0..7] (8 x 10 Bytes = 80 Bytes)              |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+   Each 10-byte grant entry: [slaveUUID (64-bit), grantedCh (8-bit),
+   reserved (8-bit)].
+
+3.3. SLAVE_HELLO Payload (pktType = 5, 36 Bytes)
+
+   - nodeName (24 Bytes UTF-8), sampleRate (float64),
+     activeReturnCh (8-bit), reserved (24-bit).
+
+3.4. Fragmented Audio Payload (pktType = 4 & pktType = 6)
+
+   Each 64-frame audio block is split into UDP datagrams <= 1344 bytes
+   prefixed by a 4-byte chunk header:
+   [bitDepth (16/24/32), startCh (0..30), chunkCh, numFrames (64)].
+   Samples are interleaved per frame: frame[f][startCh + c].
+4. Transport Modes and Admission Rules
+
+4.1. Unicast (Default Plug-and-Play) vs. Multicast (Live Stage LAN)
+
+   - Unicast Mode (transportMode = 0, default):
+     Point-to-point UDP delivery over any unmanaged Gigabit switch.
+     Bus widths: 2, 4, 6, or 8 channels.
+     Caps: max 8 Audio Slaves, max 16 Total Slaves (including
+     Clock/MIDI-only Slaves).
+   - Multicast Mode (transportMode = 1, wired Live Stage LAN only):
+     Group IP: 239.255.((bandHash >> 8) & 0xFE + 1).(bandHash & 0xFE + 1),
+     TTL = 1, IP_MULTICAST_LOOP = 0. Requires IGMP Snooping + IGMP
+     Querier on a managed Gigabit switch. Strictly forbidden over Wi-Fi
+     or TV/Home profiles. Bus widths: 2, 4, 6, 8, 16, 24, or 32 channels;
+     unlimited Slaves.
+
+4.2. Admission State Machine & Sample-Rate Mismatch
+
+   1. Matching SR (|slaveSr - masterSr| <= 1.0 Hz):
+      Admitted to Audio + Clock + MIDI if an audio slot is free (< 8 in
+      Unicast, unlimited in Multicast); otherwise admitted as
+      Clock/MIDI-only ("Audio Full") without evicting active Slaves.
+   2. Mismatched SR (|slaveSr - masterSr| > 1.0 Hz):
+      Master suppresses audio to that Slave, frees its Unicast audio
+      slot, and continues transmitting BPM clock and all MIDI events.
+
+
+5. Bidirectional Audio Return (Slave -> Master) & Port Reservation
+
+   - Master grants 0 (OFF), 2, 4, 6, or 8 return channels per compatible
+     Slave (max 8 transmitting Slaves, up to 64 total return channels).
+   - Fixed 8-Port Slices: Each granted Slave reserves an immutable
+     8-port slice ([SlaveName] In 1..8 on Master, Return Out 1..8 on
+     Slave) locked even when Offline or set to Ret: OFF (Not used),
+     preventing live cable shifts. Reconnecting Slaves automatically
+     reclaim their slot by nodeName. Inactive slices are purged only via
+     explicit user reset.
+
+
+6. Latency Profiles and Adaptive Resampling (ASRC)
+
+   - Live Stage:     ~5.5 ms target jitter buffer (wired Ethernet).
+   - TV / Video:     ~50 ms target jitter buffer (512-sample HW buffer).
+   - Home / CPL:     350..1000 ms adjustable buffer (1024-sample HW buf).
+   - Adaptive Sample Rate Conversion (ASRC) adjusts fractional read step
+     (1.0 +/- 0.0004) to track quartz drift without clicks or creep.
+
+
+------------------------------------------------------------------------
+PARTIE II : TRADUCTION FRANCAISE (INFORMATIF)
+------------------------------------------------------------------------
+
+1. Resume et Objectifs
+
+   Le protocole RGMX-NET v2.0 assure le transport deterministe a ultra-
+   faible latence d'horloges musicales, d'evenements MIDI temps reel et
+   de flux audio PCM/Float multi-canaux bidirectionnels entre plusieurs
+   instances de RigMatrix ou peripheriques materiels compatibles sur
+   reseau local IPv4 (Port UDP 47788, format Little-Endian).
+
+   Il garantit :
+   1. L'isolation cryptographique stricte entre groupes partageant un
+      meme reseau physique sans configuration IP manuelle.
+   2. Le fonctionnement Unicast Plug & Play par defaut sur tout switch
+      Gigabit non manageable (max 8 Slaves audio, 2..8 canaux).
+   3. La montee en charge Multicast IGMP filaire jusqu'a 32 canaux et
+      un nombre illimite de Slaves en profil Live Stage.
+   4. Le retour audio bidirectionnel pilote par le Master (Slave ->
+      Master) avec tranches fixes de 8 ports anti-decalage en cas de
+      panne.
+   5. La detection des ecarts de frequence d'echantillonnage (SR Mismatch)
+      maintenant l'horloge BPM et le MIDI tout en coupant l'audio
+      incompatible.
+2. Securite, Isolation et Authentification Cryptographique
+
+2.1. Derivation des Identifiants de Groupe (Band SSID + Passphrase)
+
+   Chaque groupe est defini par un couple UTF-8 (SSID, Passphrase) :
+   - Hash public du groupe (64 bits, transmis dans chaque en-tete) :
+     bandHash = SipHash-2-4(0x52474D5842414E44, 0x4C49564553594E43,
+                            UTF8(SSID + ":" + Passphrase))
+   - Cle secrete locale (64 bits, jamais transmise sur le reseau) :
+     bandSecret = SipHash-2-4(0x5345435245544B45, 0x5952474D5850534B,
+                              UTF8("SEC:" + SSID + ":" + Passphrase))
+
+2.2. Cles de Session Ephemeres et Integrite des Paquets
+
+   A chaque prise de role Master, un jeton aleatoire 64 bits
+   sessionToken est genere et le compteur monotone masterEpoch est
+   incremente :
+     K0 = SipHash-2-4(bandSecret, 0x13579BDF2468ACE0,
+                      [sessionToken || masterEpoch])
+     K1 = SipHash-2-4(0x0ECA8642FDB97531, bandSecret,
+                      [sessionToken || masterEpoch])
+
+   Chaque datagramme UDP est authentifie de bout en bout via
+   SipHash-2-4(K0, K1) avec le champ sipTag mis a zero avant calcul. La
+   protection anti-rejeu impose un ordre strictement monotone sur
+   CLOCK_SYNC (pktType = 2) et une fenetre glissante de 64 bits sur les
+   paquets de donnees (pktType = 3, 4).
+
+
+3. Formats des Trames UDP (MTU <= 1480 Octets, Little-Endian)
+
+3.1. En-tete Commun (40 Octets)
+
+   - magic (32 bits) : Constante 0x584D4752 ("RGMX" en Little-Endian).
+   - pktType (8 bits) : 2=CLOCK_SYNC, 3=MIDI_EVENT, 4=MASTER_AUDIO,
+                        5=SLAVE_HELLO, 6=SLAVE_RETURN_AUDIO.
+   - flags (8 bits) : Si pktType=2 : bit0=ClickActif, bit1=Multicast.
+                      Si pktType=4/6 : nombre total de canaux (2..32).
+   - payloadBytes (16 bits) : Taille exacte du payload suivant l'en-tete.
+   - bandHash (64 bits) : Identifiant public du groupe.
+   - sessionToken (64 bits) : Jeton de session du Master actif.
+   - seqNum (64 bits) : Numero de sequence monotone (ou nodeUUID du
+                        Slave pour pktType=5 et pktType=6).
+   - sipTag (64 bits) : Signature cryptographique SipHash-2-4.
+
+3.2. Payload CLOCK_SYNC (pktType = 2, 128 Octets)
+
+   - nodeUUID (64 bits), masterEpoch (32 bits), masterPriority (16 bits,
+     1 = plus haute priorite), timeSigDen (16 bits, exposant log2 :
+     2 => /4, 3 => /8), timeSigNum (16 bits), activeChannels (16 bits :
+     2..32), bpm (float64), sampleRate (float64), beatPhase (float64),
+     beatIndex (32 bits), resetCounter (32 bits), masterName (24 octets
+     UTF-8), bitDepth (8 bits : 16/24/32), transportMode (8 bits :
+     0=Unicast, 1=Multicast), grantCount (8 bits : 0..8), reservedPad
+     (8 bits), grants[0..7] (8 x 10 octets : [slaveUUID, grantedCh,
+     reserved]).
+
+3.3. Payload SLAVE_HELLO (pktType = 5, 36 Octets)
+
+   - nodeName (24 octets UTF-8), sampleRate (float64 materiel local),
+     activeReturnCh (8 bits), reserved (24 bits).
+
+3.4. Payload Audio Fragmente (pktType = 4 et pktType = 6)
+
+   Chaque bloc audio de 64 samples est decoupe en trames UDP <= 1344
+   octets precedees d'un en-tete de fragment de 4 octets :
+   [bitDepth (16/24/32), startCh (0..30), chunkCh, numFrames (64)].
+   Les echantillons sont entrelaces par frame : frame[f][startCh + c].
+4. Modes de Transport et Regles d'Admission
+
+4.1. Unicast (Defaut Plug & Play) vs Multicast (Live Stage LAN)
+
+   - Mode Unicast (transportMode = 0, defaut) :
+     Diffusion point-a-point UDP sur tout switch Gigabit standard.
+     Largeurs de bus : 2, 4, 6 ou 8 canaux.
+     Plafonds : max 8 Slaves Audio, max 16 Slaves Totaux (incluant les
+     Slaves Clock/MIDI uniquement).
+   - Mode Multicast (transportMode = 1, Live Stage filaire uniquement) :
+     IP de groupe : 239.255.((bandHash >> 8) & 0xFE + 1).(bandHash & 0xFE
+     + 1), TTL = 1, IP_MULTICAST_LOOP = 0. Requiert IGMP Snooping + IGMP
+     Querier sur un switch Gigabit manageable. Strictement interdit en
+     Wi-Fi ou sur les profils TV/Home. Largeurs de bus : 2, 4, 6, 8, 16,
+     24 ou 32 canaux ; nombre de Slaves illimite.
+
+4.2. Machine a Etats d'Admission et Ecart de Sample Rate (SR Mismatch)
+
+   1. Frequence compatible (|slaveSr - masterSr| <= 1.0 Hz) :
+      Admis en Audio + Clock + MIDI si un slot audio est libre (< 8 en
+      Unicast, illimite en Multicast) ; sinon admis en Clock/MIDI
+      uniquement ("Audio Full") sans expulser les Slaves actifs.
+   2. Frequence incompatible (|slaveSr - masterSr| > 1.0 Hz) :
+      Le Master coupe l'envoi audio vers ce Slave, libere son slot audio
+      Unicast, et maintient l'envoi de l'horloge BPM et du MIDI.
+
+
+5. Retour Audio Bidirectionnel (Slave -> Master) et Reservation de Ports
+
+   - Le Master attribue 0 (OFF), 2, 4, 6 ou 8 canaux de retour par
+     Slave compatible (max 8 Slaves emetteurs, jusqu'a 64 canaux).
+   - Tranches Fixes de 8 Ports : Chaque Slave autorise reserve une
+     tranche immuable de 8 ports ([NomSlave] In 1..8 sur le Master,
+     Return Out 1..8 sur le Slave) verrouillee meme en cas de panne
+     (Offline) ou de mise sur Ret: OFF (Not used), empechant tout
+     decalage des cables en concert. A la reconnexion, le Slave recupere
+     automatiquement son emplacement par son nodeName. Les tranches
+     inactives ne sont purgees que sur action explicite de l'utilisateur.
+
+
+6. Profils de Latence et Resampling Adaptatif (ASRC)
+
+   - Live Stage :     ~5,5 ms de tampon jitter cible (Ethernet filaire).
+   - TV / Video :     ~50 ms de tampon jitter cible (buffer HW 512).
+   - Home / CPL :     350..1000 ms reglable (buffer HW 1024).
+   - Le resampling adaptatif (ASRC) ajuste dynamiquement le pas de
+     lecture fractionnaire (1.0 +/- 0.0004) pour compenser la derive
+     d'horloge quartz sans clic ni derivation de latence.
+
+
+Author's Address
+
+   Edouard Bray (DoudMusic)
+   RigMatrix Architecture
+   Préveranges, France
+   Web: https://github.com/edouardbray/RigMatrix
+
+========================================================================
+End of RFC-RGMX-001
+========================================================================
+
