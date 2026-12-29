@@ -198,6 +198,20 @@ Configure via **`Preferences -> Stage Network & FOH Sync`** (UDP Port `47788`):
 
 ---
 
+## 🎨 10 Views for the Same Preset / Scene (`001 - Clean` / `002 - Leslie`)
+
+| **1. GRAPH View (Node Routing & Telemetry)** | **2. PEDALBOARD View (HD Snapshots S/M/L/XL)** |
+| :---: | :---: |
+| ![GRAPH View](docs/screenshots/view_graph.png) | ![PEDALBOARD View](docs/screenshots/view_pedalboard.png) |
+| *Free nodal wiring, global S/O & GLB blocks, MIDI, P/E-Core CPU & Stage Network* | *Rack/pedalboard view with live HD plugin snapshots and FAMC block codes* |
+
+| **3. LIVE VIEW — Axe-Fx II / FAMC Mode (8 Scenes)** | **4. LIVE VIEW — Standard MIDI Mode (128 Scenes)** |
+| :---: | :---: |
+| ![Live View 8 Scenes](docs/screenshots/view_live_8.png) | ![Live View 128 Scenes](docs/screenshots/view_live_128.png) |
+| *Giant stage scene grid synced to controller + galvanometer tuner* | *Direct access to up to 128 scenes per preset in Standard MIDI mode* |
+
+---
+
 ## ☕ Support the Project
 
 **RigMatrix** is developed by **DoudMusic** — *an app for guitarists, designed by a guitarist*.  
