@@ -135,6 +135,7 @@ target_sources(RigMatrix PRIVATE ${RIGMATRIX_SOURCES})
 # Compile definitions & platform flags
 # -----------------------------------------------------------------------------
 target_compile_definitions(RigMatrix PRIVATE
+    DONT_SET_USING_JUCE_NAMESPACE=1
     JUCE_STRICT_REFCOUNTEDPOINTER=1
     JUCE_PLUGINHOST_VST3=1
     JUCE_PLUGINHOST_LV2=1
@@ -156,6 +157,7 @@ elseif(WIN32)
     target_compile_definitions(RigMatrix PRIVATE
         NOMINMAX
         _CRT_SECURE_NO_WARNINGS
+        _WINSOCK_DEPRECATED_NO_WARNINGS
     )
     if(RIGMATRIX_ENABLE_ASIO)
         target_compile_definitions(RigMatrix PRIVATE JUCE_ASIO=1)
@@ -199,5 +201,4 @@ target_link_libraries(RigMatrix
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
-        juce::juce_recommended_warning_flags
 )

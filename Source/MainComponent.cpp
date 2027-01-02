@@ -6126,7 +6126,7 @@ void MainComponent::patchLastPresetSceneInRigFile (const juce::File& file, int p
     std::string tag = header.substr (tagStart, tagEnd - tagStart);
     bool changed = false;
 
-    auto replaceOrInsertIntAttr = [&changed] (std::string& t, const char* name, int val) {
+    auto replaceOrInsertIntAttr = [&changed, needleLen] (std::string& t, const char* name, int val) {
         const std::string valStr = std::to_string (val);
         const size_t nameLen = std::strlen (name);
         size_t i = needleLen; // start right after "<MATRIX_CORE"
