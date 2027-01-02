@@ -169,6 +169,9 @@ The built application bundle is output to `Builds/MacOSX/build/Release/RigMatrix
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [ARCHITECTURE_INVARIANTS.md](ARCHITECTURE_INVARIANTS.md) carefully before submitting a pull request—especially regarding lock-free audio processing, `.rigmatrix` backward compatibility, and hardware-calibrated FAMC SysEx behavior.
 
+> [!IMPORTANT]
+> **Contributor License Agreement (CLA):** RigMatrix is currently published under the GPLv3, **but Edouard Bray (`DoudMusic`) reserves the right to relicense or transfer the entire project (including accepted contributions) under any other license—open-source or proprietary/commercial—in the future.** Accepted contributors are credited in the contributors list. By submitting a Pull Request, you agree to the full CLA terms in [CONTRIBUTING.md (Section 7)](CONTRIBUTING.md#7-contributor-license-agreement-cla).
+
 ## License
 
 RigMatrix is released under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE](LICENSE) for full terms. This matches the open-source license requirements of the JUCE 9 framework and the GPLv3-licensed Steinberg ASIO SDK headers bundled with JUCE 9 (ASIO is a trademark of Steinberg Media Technologies GmbH).

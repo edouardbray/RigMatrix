@@ -82,10 +82,26 @@ Existing users rely on concerts built in older RigMatrix releases:
 
 - **Code, comments, docs, and commit messages:** English.
 - **Documentation:** Keep concise English headers/docstrings explaining invariants, threading contracts, and state-blob versions.
-- **License:** By submitting a pull request, you agree that your contribution will be licensed under the **GNU General Public License v3.0 (GPLv3)** (see [`LICENSE`](LICENSE)).
+- **License & Relicensing (CLA):** RigMatrix is currently distributed under the **GNU General Public License v3.0 (GPLv3)** (see [`LICENSE`](LICENSE)), **however all external contributions are accepted exclusively under the Contributor License Agreement (CLA) in Section 7 below.**
 
-## 7. Pull Request Checklist
+## 7. Contributor License Agreement (CLA)
 
+> [!IMPORTANT]
+> **Please read carefully before opening a Pull Request.** By submitting any contribution (code, patches, documentation, or assets) to RigMatrix, you agree to the following terms so that **Edouard Bray / DoudMusic** (and any future successor or acquirer of RigMatrix) retains full freedom to evolve, relicense, or transfer the project:
+
+1. **Grant of Rights & Relicensing:** You grant **Edouard Bray (`DoudMusic`)**, as well as his **heirs, successors, and assigns (including any future acquirer of RigMatrix)**, a **perpetual, irrevocable, worldwide, royalty-free, transferable, and sublicensable license** to use, copy, modify, merge, publish, distribute, sell, and **relicense your contribution under any license terms**—whether open-source or proprietary/commercial—without any further permission, notification, or compensation.
+2. **Economic Rights Waiver (Where Permitted by Law):** To the fullest extent permitted by applicable law, you waive any claim of ownership or economic rights over the RigMatrix application and its source repository arising from your contribution, and agree that **Edouard Bray / DoudMusic** (or any future owner) has sole authority to change RigMatrix's license or commercialize future versions.
+3. **Attribution (Moral Rights):** In return, your name/handle will be credited in the project's **Contributors** list (where applicable, recognizing non-waivable moral rights of authorship under French/EU law).
+4. **Original Work & Authority:** You represent that your contribution is your original work (or that you hold all rights required to grant these terms) and does not knowingly incorporate third-party code under incompatible license obligations.
+5. **No Future GPLv3 Obligation:** While the current public release is GPLv3, you acknowledge that **Edouard Bray / DoudMusic** has no obligation to keep future releases of RigMatrix under the GPLv3.
+
+*For any substantial contribution, you may be asked to confirm acceptance explicitly inside the Pull Request template (`"I have read and agree to the RigMatrix Contributor License Agreement"`).*
+
+> **Note:** This CLA applies solely to RigMatrix source code and contributions. Third-party dependencies (such as the JUCE framework and Steinberg ASIO headers) remain governed by their respective upstream licenses.
+
+## 8. Pull Request Checklist
+
+- [ ] I have read and agree to the **RigMatrix Contributor License Agreement (CLA)** (Section 7), granting Edouard Bray / DoudMusic (and any successor/acquirer) the irrevocable right to use, redistribute, and relicense this contribution under any license.
 - [ ] No allocations, blocking locks, or I/O in `processBlock()`.
 - [ ] Backward compatibility verified with existing `.rigmatrix` files (and older module state blobs if changed).
 - [ ] `MidiSyncBridge` SysEx protocol and timings untouched (or verified on physical hardware).
