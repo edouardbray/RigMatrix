@@ -1,0 +1,70 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Xcode / macOS Builds
+Builds/MacOSX/build/
+Builds/MacOSX/DerivedData/
+**/xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.app/
+
+# Visual Studio / Windows Builds
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM/
+ARM64/
+*.user
+*.suo
+*.sln.docstates
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.ipch
+*.pdb
+*.ilk
+*.obj
+*.idb
+*.tlog
+*.lastbuildstate
+*.log
+
+# Compiled binaries & libraries
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.lib
+*.exp
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary & scratch files
+tmp/
+*.tmp
+*.bak
+
+# CMake builds & dependencies
+build/
+cmake-build-*/
+deps/

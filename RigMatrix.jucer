@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="LELltK" name="RigMatrix" projectType="guiapp" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" version="2.4.2"
+              companyName="Doud" defines="JUCE_USE_COREAUDIO_BLUETOOTH_MIDI=0">
+  <MAINGROUP id="zqxbZf" name="RigMatrix">
+    <GROUP id="{21F62BDE-9F59-2020-42F7-CD277458E7A3}" name="Source">
+      <FILE id="IOe3lc" name="PanBoxModule.h" compile="0" resource="0" file="Source/PanBoxModule.h"/>
+      <FILE id="UubDny" name="MatrixMixerModule.h" compile="0" resource="0"
+            file="Source/MatrixMixerModule.h"/>
+      <FILE id="Or3eoS" name="BackingTrackModule.h" compile="0" resource="0"
+            file="Source/BackingTrackModule.h"/>
+      <FILE id="LpR6mD" name="LooperModule.h" compile="0" resource="0"
+            file="Source/LooperModule.h"/>
+      <FILE id="dzJA1O" name="GraphCanvas.h" compile="0" resource="0" file="Source/GraphCanvas.h"/>
+      <FILE id="oNPHSx" name="RigMatrixEngine.h" compile="0" resource="0"
+            file="Source/RigMatrixEngine.h"/>
+      <FILE id="TnTm01" name="TunerAndTempo.h" compile="0" resource="0"
+            file="Source/TunerAndTempo.h"/>
+      <FILE id="MdBr02" name="MidiBridgeAndMerger.h" compile="0" resource="0"
+            file="Source/MidiBridgeAndMerger.h"/>
+      <FILE id="RtMd03" name="RoutingModules.h" compile="0" resource="0"
+            file="Source/RoutingModules.h"/>
+      <FILE id="FbMd04" name="FeedbackModules.h" compile="0" resource="0"
+            file="Source/FeedbackModules.h"/>
+      <FILE id="NgMd05" name="NoiseGateModule.h" compile="0" resource="0"
+            file="Source/NoiseGateModule.h"/>
+      <FILE id="U6P5Gb" name="Main.cpp" compile="1" resource="0" file="Source/Main.cpp"/>
+      <FILE id="EcTMQI" name="MainComponent.h" compile="0" resource="0" file="Source/MainComponent.h"/>
+      <FILE id="kvmweS" name="MainComponent.cpp" compile="1" resource="0"
+            file="Source/MainComponent.cpp"/>
+      <FILE id="xOFeLA" name="PresetSceneTreePanel.h" compile="0" resource="0"
+            file="Source/PresetSceneTreePanel.h"/>
+      <FILE id="tz1etg" name="ParametricEq9.h" compile="0" resource="0" file="Source/ParametricEq9.h"/>
+      <FILE id="njS8Af" name="ParametricEq9Editor.h" compile="0" resource="0"
+            file="Source/ParametricEq9Editor.h"/>
+      <FILE id="hjG6cW" name="PedalboardView.h" compile="0" resource="0"
+            file="Source/PedalboardView.h"/>
+      <FILE id="T94IKo" name="PedalboardCaptureMac.mm" compile="1" resource="0"
+            file="Source/PedalboardCaptureMac.mm"/>
+      <FILE id="myVUO9" name="ClickModule.h" compile="0" resource="0" file="Source/ClickModule.h"/>
+      <FILE id="Rv5RzV" name="StageNetworkSync.h" compile="0" resource="0"
+            file="Source/StageNetworkSync.h"/>
+      <FILE id="dvi3Mn" name="RigMatrixIcon.svg" compile="0" resource="1"
+            file="Source/RigMatrixIcon.svg"/>
+    </GROUP>
+    <GROUP id="{9C44A18B-6E2F-4D53-9B17-A72E10C8F401}" name="Docs">
+      <FILE id="mFrHtm" name="MANUAL_FR.html" compile="0" resource="1" file="docs/MANUAL_FR.html"/>
+      <FILE id="mEnHtm" name="MANUAL_EN.html" compile="0" resource="1" file="docs/MANUAL_EN.html"/>
+      <FILE id="sQck01" name="quickstart_first_rig.svg" compile="0" resource="1" file="docs/assets/quickstart_first_rig.svg"/>
+      <FILE id="sArc02" name="arch_hierarchy.svg" compile="0" resource="1" file="docs/assets/arch_hierarchy.svg"/>
+      <FILE id="sBpm03" name="bpm_hierarchy.svg" compile="0" resource="1" file="docs/assets/bpm_hierarchy.svg"/>
+      <FILE id="sLpr04" name="looper6_studio.svg" compile="0" resource="1" file="docs/assets/looper6_studio.svg"/>
+      <FILE id="sNet05" name="network_audio_routing.svg" compile="0" resource="1" file="docs/assets/network_audio_routing.svg"/>
+      <FILE id="sFmc06" name="fractal_famc_wiring.svg" compile="0" resource="1" file="docs/assets/fractal_famc_wiring.svg"/>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_PLUGINHOST_VST3="1" JUCE_PLUGINHOST_AU="1"
+               JUCE_PLUGINHOST_LV2="1"/>
+  <EXPORTFORMATS>
+    <XCODE_MAC targetFolder="Builds/MacOSX" microphonePermissionNeeded="1" appSandbox="0"
+               smallIcon="dvi3Mn" bigIcon="dvi3Mn" customPList="&lt;plist version=&quot;1.0&quot;&gt;&#10;&lt;dict&gt;&#10;    &lt;key&gt;NSBluetoothAlwaysUsageDescription&lt;/key&gt;&#10;    &lt;string&gt;RigMatrix uses Bluetooth to connect wireless MIDI controllers.&lt;/string&gt;&#10;&lt;/dict&gt;&#10;&lt;/plist&gt;&#10;"
+               extraCompilerFlags="-finput-charset=UTF-8 -fexec-charset=UTF-8"
+               documentExtensions="rigmatrix">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="RigMatrix"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="RigMatrix"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../Downloads/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../Downloads/JUCE/modules"/>
+      </MODULEPATHS>
+    </XCODE_MAC>
+    <VS2026 targetFolder="Builds/VisualStudio2026" extraCompilerFlags="/utf-8 /bigobj"
+            smallIcon="dvi3Mn" bigIcon="dvi3Mn">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug"/>
+        <CONFIGURATION isDebug="0" name="Release" useRuntimeLibDLL="0"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="../../juce"/>
+        <MODULEPATH id="juce_audio_devices" path="../../juce"/>
+        <MODULEPATH id="juce_audio_formats" path="../../juce"/>
+        <MODULEPATH id="juce_audio_processors" path="../../juce"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../juce"/>
+        <MODULEPATH id="juce_audio_utils" path="../../juce"/>
+        <MODULEPATH id="juce_core" path="../../juce"/>
+        <MODULEPATH id="juce_data_structures" path="../../juce"/>
+        <MODULEPATH id="juce_dsp" path="../../juce"/>
+        <MODULEPATH id="juce_events" path="../../juce"/>
+        <MODULEPATH id="juce_graphics" path="../../juce"/>
+        <MODULEPATH id="juce_gui_basics" path="../../juce"/>
+        <MODULEPATH id="juce_gui_extra" path="../../juce"/>
+      </MODULEPATHS>
+    </VS2026>
+  </EXPORTFORMATS>
+</JUCERPROJECT>

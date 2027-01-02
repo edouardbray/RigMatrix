@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="980" height="410" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191d26"/>
+      <stop offset="100%" stop-color="#11141a"/>
+    </linearGradient>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ea8de"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ec4b6"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="410" rx="14" fill="url(#bg3)" stroke="#2a3140" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#4ea8de" font-size="16" font-weight="700">MASTER TEMPO ENGINE — BPM &amp; TIME SIGNATURE PRIORITY HIERARCHY</text>
+  <text x="28" y="54" fill="#8b95a5" font-size="12">Single source of truth for BPM (40–300), PPQ position &amp; Time Signature (timeSigNum / timeSigDen)</text>
+
+  <!-- LEFT: Priority Sources -->
+  <text x="28" y="84" fill="#ff9f1c" font-size="11.5" font-weight="700">CLOCK SOURCES (HIGHEST → LOWEST PRIORITY)</text>
+
+  <rect x="28" y="96" width="320" height="58" rx="8" fill="#182436" stroke="#4ea8de" stroke-width="1.6"/>
+  <circle cx="48" cy="125" r="12" fill="#4ea8de"/><text x="48" y="130" text-anchor="middle" fill="#11141a" font-size="12" font-weight="700">1</text>
+  <text x="70" y="119" fill="#e6edf3" font-size="12" font-weight="700">Stage Network Master (LAN)</text>
+  <text x="70" y="138" fill="#9aa7b8" font-size="10.5">Locks Slave BPM &amp; Click (externalClockLocked)</text>
+
+  <rect x="28" y="166" width="320" height="58" rx="8" fill="#221b33" stroke="#9b5de5" stroke-width="1.6"/>
+  <circle cx="48" cy="195" r="12" fill="#9b5de5"/><text x="48" y="200" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">2</text>
+  <text x="70" y="189" fill="#e6edf3" font-size="12" font-weight="700">BackingTrack + Tempo Map (.mid)</text>
+  <text x="70" y="208" fill="#a89bc4" font-size="10.5">Auto .MID or custom .mid (dynamic BPM &amp; sig)</text>
+
+  <rect x="28" y="236" width="320" height="58" rx="8" fill="#152b2a" stroke="#2ec4b6" stroke-width="1.6"/>
+  <circle cx="48" cy="265" r="12" fill="#2ec4b6"/><text x="48" y="270" text-anchor="middle" fill="#11141a" font-size="12" font-weight="700">3</text>
+  <text x="70" y="259" fill="#e6edf3" font-size="12" font-weight="700">BackingTrack — Manual BPM Mode</text>
+  <text x="70" y="278" fill="#91b4b0" font-size="10.5">isDrivenByTrack = true • drives PPQ &amp; sig</text>
+
+  <rect x="28" y="306" width="320" height="78" rx="8" fill="#252019" stroke="#ff9f1c" stroke-width="1.6"/>
+  <circle cx="48" cy="345" r="12" fill="#ff9f1c"/><text x="48" y="350" text-anchor="middle" fill="#11141a" font-size="12" font-weight="700">4</text>
+  <text x="70" y="328" fill="#e6edf3" font-size="12" font-weight="700">Standalone Mode</text>
+  <text x="70" y="346" fill="#c7b59a" font-size="10.5">• Scene initial BPM (40–300, on recall)</text>
+  <text x="70" y="362" fill="#c7b59a" font-size="10.5">• Tap Tempo (2–5 taps, ±12% median filter)</text>
+  <text x="70" y="378" fill="#c7b59a" font-size="10.5">• MIDI Clock In (24 PPQN, 1.5s Tap priority)</text>
+
+  <!-- Arrows to MasterTempoEngine -->
+  <path d="M 348 125 C 378 125, 378 212, 404 212" fill="none" stroke="#4ea8de" stroke-width="2" marker-end="url(#arrB)"/>
+  <path d="M 348 195 C 372 195, 376 224, 404 224" fill="none" stroke="#4ea8de" stroke-width="2" marker-end="url(#arrB)"/>
+  <path d="M 348 265 C 372 265, 376 238, 404 238" fill="none" stroke="#4ea8de" stroke-width="2" marker-end="url(#arrB)"/>
+  <path d="M 348 345 C 378 345, 378 250, 404 250" fill="none" stroke="#4ea8de" stroke-width="2" marker-end="url(#arrB)"/>
+
+  <!-- CENTER: MasterTempoEngine -->
+  <rect x="408" y="160" width="212" height="146" rx="12" fill="#182230" stroke="#4ea8de" stroke-width="2.2"/>
+  <text x="514" y="190" text-anchor="middle" fill="#4ea8de" font-size="13.5" font-weight="700">MasterTempoEngine</text>
+  <line x1="428" y1="202" x2="600" y2="202" stroke="#2c3a4f" stroke-width="1"/>
+  <text x="514" y="224" text-anchor="middle" fill="#e6edf3" font-size="11.5">bpm (40.0 – 300.0)</text>
+  <text x="514" y="244" text-anchor="middle" fill="#e6edf3" font-size="11.5">ppqPosition (continuous)</text>
+  <text x="514" y="264" text-anchor="middle" fill="#2ec4b6" font-size="11.5">timeSigNum / 2^timeSigDen</text>
+  <text x="514" y="286" text-anchor="middle" fill="#8b95a5" font-size="10">isDrivenByTrack • 100% lock-free</text>
+
+  <!-- RIGHT: Consumers -->
+  <text x="684" y="84" fill="#2ec4b6" font-size="11.5" font-weight="700">SYNCHRONIZED CONSUMERS</text>
+
+  <rect x="684" y="96" width="268" height="48" rx="8" fill="#1c222c" stroke="#2ec4b6" stroke-width="1.3"/>
+  <text x="700" y="117" fill="#2ec4b6" font-size="12" font-weight="700">Click Global</text>
+  <text x="700" y="134" fill="#a8b2c1" font-size="10">Publishes sig when !isDrivenByTrack • Accent beat 1</text>
+
+  <rect x="684" y="154" width="268" height="52" rx="8" fill="#1c222c" stroke="#ff9f1c" stroke-width="1.3"/>
+  <text x="700" y="175" fill="#ff9f1c" font-size="12" font-weight="700">LOOPER6 (6×4 Tracks)</text>
+  <text x="700" y="192" fill="#a8b2c1" font-size="10">Bar-locked grid + WSOLA Keep-Pitch (64 ms)</text>
+
+  <rect x="684" y="216" width="268" height="48" rx="8" fill="#1c222c" stroke="#4ea8de" stroke-width="1.3"/>
+  <text x="700" y="237" fill="#4ea8de" font-size="12" font-weight="700">AudioPlayHead (VST3 / AU)</text>
+  <text x="700" y="254" fill="#a8b2c1" font-size="10">Host sync for Delays, Trems, Arps, Modulations</text>
+
+  <rect x="684" y="274" width="268" height="48" rx="8" fill="#1c222c" stroke="#9b5de5" stroke-width="1.3"/>
+  <text x="700" y="295" fill="#b78aff" font-size="12" font-weight="700">MIDI Clock Out (24 PPQN)</text>
+  <text x="700" y="312" fill="#a8b2c1" font-size="10">External pedals, hardware delays &amp; synths</text>
+
+  <rect x="684" y="332" width="268" height="52" rx="8" fill="#1c222c" stroke="#2ec46a" stroke-width="1.3"/>
+  <text x="700" y="353" fill="#2ec46a" font-size="12" font-weight="700">Stage Network Slaves (UDP)</text>
+  <text x="700" y="370" fill="#a8b2c1" font-size="10">BPM, beat serial &amp; MIDI kept even on SR mismatch</text>
+
+  <!-- Arrows from MasterTempoEngine -->
+  <path d="M 620 205 C 652 205, 650 120, 680 120" fill="none" stroke="#2ec4b6" stroke-width="2" marker-end="url(#arrT)"/>
+  <path d="M 620 218 C 652 218, 650 180, 680 180" fill="none" stroke="#2ec4b6" stroke-width="2" marker-end="url(#arrT)"/>
+  <path d="M 620 233 L 680 240" fill="none" stroke="#2ec4b6" stroke-width="2" marker-end="url(#arrT)"/>
+  <path d="M 620 248 C 652 248, 650 298, 680 298" fill="none" stroke="#2ec4b6" stroke-width="2" marker-end="url(#arrT)"/>
+  <path d="M 620 262 C 652 262, 650 358, 680 358" fill="none" stroke="#2ec4b6" stroke-width="2" marker-end="url(#arrT)"/>
+</svg>

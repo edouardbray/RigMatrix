@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>RigMatrix v2.3.3.12 — Manuel Utilisateur (FR)</title>
+<style>
+:root {
+  --bg: #161920;
+  --bg-deep: #11141a;
+  --panel: #1b2029;
+  --panel-alt: #212734;
+  --border: #2c3547;
+  --text: #dce3ed;
+  --muted: #8f9bb0;
+  --accent-blue: #4ea8de;
+  --accent-teal: #2ec4b6;
+  --accent-orange: #ff9f1c;
+  --accent-purple: #9b5de5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.62;
+  font-size: 14.5px;
+}
+.layout { display: flex; min-height: 100vh; }
+aside.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+.version {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.lang-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.lang-switch a {
+  flex: 1;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+}
+.lang-switch a.active {
+  background: var(--accent-teal);
+  color: #0d1117;
+  border-color: var(--accent-teal);
+}
+.toc-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+  margin: 12px 0 8px 4px;
+}
+nav.toc a {
+  display: block;
+  padding: 7px 10px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #c7d1df;
+  text-decoration: none;
+  background: rgba(27, 32, 41, 0.7);
+  border: 1px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+nav.toc a:hover {
+  border-color: var(--accent-blue);
+  background: var(--panel-alt);
+  color: #fff;
+}
+main {
+  flex: 1;
+  max-width: 1020px;
+  padding: 34px 44px 70px 44px;
+  margin: 0 auto;
+}
+h1 {
+  font-size: 28px;
+  color: #ffffff;
+  margin-top: 0;
+  border-bottom: 2px solid var(--accent-blue);
+  padding-bottom: 10px;
+}
+h2 {
+  font-size: 20px;
+  color: var(--accent-blue);
+  margin-top: 40px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+h3 {
+  font-size: 15.5px;
+  color: var(--accent-orange);
+  margin-top: 24px;
+}
+h4 {
+  font-size: 14px;
+  color: var(--accent-teal);
+  margin-top: 18px;
+}
+p { margin: 10px 0; }
+a { color: var(--accent-teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: #0f1218;
+  color: #e9c46a;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  border: 1px solid #252c3b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+}
+blockquote {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent-teal);
+  background: #172026;
+  border-radius: 0 8px 8px 0;
+  color: #cbd5e1;
+}
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin: 5px 0; }
+hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+.diagram-card {
+  margin: 18px 0 22px 0;
+  padding: 10px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+.diagram-card img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.diagram-card figcaption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.table-wrap { overflow-x: auto; margin: 14px 0 18px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 13px;
+}
+th, td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #202838;
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(78, 168, 222, 0.05); }
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  aside.sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); }
+  main { padding: 20px 18px 40px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">RigMatrix</div>
+    <div class="version">v2.3.3.12 • Live Nodal Host</div>
+    <div class="lang-switch">
+      <a href="MANUAL_FR.html" class="active">Français</a>
+      <a href="MANUAL_EN.html" class="">English</a>
+    </div>
+    <div class="toc-title">Chapitres</div>
+    <nav class="toc">
+      <a href="#chapitre-1-démarrage-rapide-votre-premier-son-en-3-minutes">Chapitre 1 · Démarrage Rapide</a>
+<a href="#chapitre-2-architecture-rig-preset-scene-blocs-globaux-glb-vs-so-groupes-radio">Chapitre 2 · Architecture Rig / Preset / Scene, Blocs Globaux (GLB vs S/O) &amp; Groupes Radio</a>
+<a href="#chapitre-3-hiérarchie-du-bpm-signature-rythmique-click-global">Chapitre 3 · Hiérarchie du BPM, Signature Rythmique &amp; Click Global</a>
+<a href="#chapitre-4-canevas-nodal-clonage-global-output-eq-pedalboard-live-view-scenes-looper">Chapitre 4 · Canevas Nodal, Clonage, Global Output EQ, Pedalboard &amp; Live View (SCENES / LOOPER)</a>
+<a href="#chapitre-5-looper6-le-looper-6-pistes-4-sections-abcd-de-scène-composition">Chapitre 5 · LOOPER6</a>
+<a href="#chapitre-6-guide-des-20-autres-modules-internes-rigmatrix">Chapitre 6 · Guide des 20 Autres Modules Internes RigMatrix</a>
+<a href="#chapitre-7-réseau-stage-network-foh-sync">Chapitre 7 · Réseau Stage Network &amp; FOH Sync</a>
+<a href="#chapitre-8-assignations-midi-protocole-fractal-sysex-famc-mfc-101-rjm-midi-message-blocks-raccourcis">Chapitre 8 · Assignations MIDI, Protocole Fractal SysEx (FAMC / MFC-101 / RJM), MIDI Message Blocks &amp; Raccourcis</a>
+    </nav>
+  </aside>
+  <main>
+    <h1 id="manuel-utilisateur-rigmatrix-v23312">Manuel Utilisateur RigMatrix — v2.3.3.12</h1>
+<blockquote>Hôte audio nodal temps réel pour la scène et le studio (VST3 / AU sur macOS, VST3 sur Windows).<br/><em>Version anglaise : <a href="MANUAL_EN.md">MANUAL_EN.md</a> • Versions HTML : <a href="MANUAL_FR.html">MANUAL_FR.html</a> / <a href="MANUAL_EN.html">MANUAL_EN.html</a></em></blockquote>
+<hr/>
+<h2 id="sommaire">Sommaire</h2>
+<ol>
+<li><a href="#chapitre-1--démarrage-rapide--votre-premier-son-en-3-minutes">Démarrage Rapide — Votre Premier Son en 3 Minutes</a></li>
+<li><a href="#chapitre-2--architecture-rig--preset--scene-blocs-globaux-glb-vs-so--groupes-radio">Architecture Rig / Preset / Scene, Blocs Globaux (<code>GLB</code> vs <code>S/O</code>) &amp; Groupes Radio</a></li>
+<li><a href="#chapitre-3--hiérarchie-du-bpm-signature-rythmique--click-global">Hiérarchie du BPM, Signature Rythmique &amp; <code>Click</code> Global</a></li>
+<li><a href="#chapitre-4--canevas-nodal-clonage-global-output-eq-pedalboard--live-view-scenes--looper">Canevas Nodal, Clonage, <code>Global Output EQ</code>, <code>Pedalboard</code> &amp; <code>Live View</code> (<code>SCENES</code> / <code>LOOPER</code>)</a></li>
+<li><a href="#chapitre-5--looper6--le-looper-6-pistes--4-sections-abcd-de-scène--composition"><code>LOOPER6</code> — Le Looper 6 Pistes × 4 Sections (<code>A/B/C/D</code>) de Scène &amp; Composition</a></li>
+<li><a href="#chapitre-6--guide-des-20-autres-modules-internes-rigmatrix">Guide des 20 Autres Modules Internes RigMatrix</a></li>
+<li><a href="#chapitre-7--réseau-stage-network--foh-sync">Réseau <code>Stage Network &amp; FOH Sync</code></a></li>
+<li><a href="#chapitre-8--assignations-midi-protocole-fractal-sysex-famc--mfc-101--rjm-midi-message-blocks--raccourcis">Assignations MIDI, Protocole Fractal SysEx (FAMC / MFC-101 / RJM), <code>MIDI Message Blocks</code> &amp; Raccourcis</a></li>
+</ol>
+<hr/>
+<h2 id="chapitre-1-démarrage-rapide-votre-premier-son-en-3-minutes">Chapitre 1 — Démarrage Rapide : Votre Premier Son en 3 Minutes</h2>
+<figure class="diagram-card"><img src="assets/quickstart_first_rig.svg" alt="Démarrage Rapide — Premier Rig"/><figcaption>Démarrage Rapide — Premier Rig</figcaption></figure>
+<h3 id="11-configuration-audio-et-scan-des-plugins">1.1 Configuration audio et scan des plugins</h3>
+<ol>
+<li>Ouvrez <strong><code>Preferences → Audio / MIDI Setup...</code></strong>.</li>
+<ul>
+<li>Sélectionnez votre interface audio, la fréquence d'échantillonnage (<strong>44,1 à 96 kHz</strong>) et un buffer de <strong>64 ou 128 samples</strong> pour la scène.</li>
+<li>Ne cochez que les entrées et sorties physiques réellement utilisées afin de garder un canevas lisible.</li>
+</ul>
+<li>Vérifiez les options moteur dans <strong><code>Preferences</code></strong> :</li>
+<ul>
+<li><strong><code>Multi-CPU Parallel Engine</code></strong> : répartit les branches parallèles du graphe sur les cœurs temps réel haute priorité (P-Cores).</li>
+<li><strong><code>Low-Latency Mode (PDC Off)</code></strong> : coché par défaut en live. Désactive la compensation globale de latence afin qu'un plugin à latence (harmoniseur, limiteur lookahead) placé en parallèle n'ajoute <strong>0 sample</strong> de retard à votre signal guitare direct. Décochez-le en studio pour aligner toutes les branches au sample près.</li>
+</ul>
+<li>Lancez le scan de vos plugins via <strong><code>Scan VST3/AU</code></strong> (bouton <strong><code>Paths...</code></strong> pour ajouter des dossiers personnalisés). Le scan tourne dans un processus isolé anti-crash et met automatiquement en liste noire les plugins défectueux. Les formats <strong>VST3</strong> et <strong>AU</strong> sont affichés explicitement.</li>
+</ol>
+<h3 id="12-câbler-votre-premier-preset-et-vos-deux-premières-scènes">1.2 Câbler votre premier Preset et vos deux premières Scènes</h3>
+<ol>
+<li>Faites un <strong>clic droit</strong> sur le canevas (ou glissez-déposez depuis <strong><code>Scan VST3/AU</code></strong>) pour ajouter :</li>
+<ul>
+<li>un préampli / ampli VST3 ou AU,</li>
+<li>un simulateur d'enceinte / IR Loader.</li>
+</ul>
+<li>Tirez les câbles :</li>
+<ul>
+<li><strong><code>Audio Input</code> (<code>In 1</code>)</strong> → entrée de l'ampli,</li>
+<li>sortie de l'ampli → entrée du Cabinet IR,</li>
+<li>sorties <strong><code>L/R</code></strong> du Cabinet IR → <strong><code>Audio Output</code> (<code>Out 1 / Out 2</code>)</strong>.</li>
+</ul>
+<li>Réglez votre son <strong>Clean</strong>, puis cliquez sur <strong><code>Save Scene *</code></strong> (qui passe en orange dès qu'un réglage, bypass ou câble change) pour enregistrer la <strong>Scène 1</strong>.</li>
+<li>Passez à la <strong>Scène 2</strong>, changez le canal de l'ampli en <strong>Solo / Lead</strong>, ajoutez un Delay ou un Boost si souhaité, puis cliquez à nouveau sur <strong><code>Save Scene *</code></strong>.</li>
+<li>Enregistrez le concert complet avec <strong><code>Cmd/Ctrl + S</code></strong> (<code>File → Save Rig</code>) dans un fichier <strong><code>.rigmatrix</code></strong>.</li>
+</ol>
+<blockquote><strong>Astuce :</strong> Double-cliquez directement sur un fichier <code>.rigmatrix</code> dans le Finder (macOS) ou l'Explorateur (Windows) pour lancer RigMatrix et charger le concert immédiatement. Tous les plugins configurés sont pré-chargés au démarrage (<em>Pre-Warming</em>) afin que chaque changement de preset sur scène soit instantané et sans clic.</blockquote>
+<h3 id="13-reprise-de-session-mémorisation-de-la-vue">1.3 Reprise de session &amp; mémorisation de la vue</h3>
+<ul>
+<li><strong><code>Canvas → Start on Last Preset / Scene</code></strong> <em>(décochée par défaut)</em> :</li>
+<ul>
+<li>Lorsque cette option est cochée, RigMatrix rouvre automatiquement votre fichier <code>.rigmatrix</code> sur le <strong>dernier Preset</strong> et la <strong>dernière Scène</strong> actifs.</li>
+<li>À la fermeture de l'application (ou avant d'ouvrir/créer un autre Rig), RigMatrix effectue une <strong>mise à jour chirurgicale</strong> de la seule balise d'en-tête <code>&lt;MATRIX_CORE ...&gt;</code> du <code>.rigmatrix</code> pour y inscrire <code>lastPreset</code> et <code>lastScene</code>, <strong>sans jamais sauvegarder les modifications non enregistrées</strong> des plugins, câbles ou scènes (écriture atomique via fichier temporaire).</li>
+<li>Si vous avez déjà enregistré via <code>Save Rig</code>, aucune écriture supplémentaire n'est effectuée.</li>
+</ul>
+<li><strong>Mémorisation de la vue active dans le <code>.rigmatrix</code> :</strong></li>
+<ul>
+<li>Le fichier <code>.rigmatrix</code> mémorise également la vue principale affichée (<code>mainViewMode</code> : <strong><code>GRAPH</code></strong>, <strong><code>PEDALBOARD</code></strong> ou <strong><code>LIVE VIEW</code></strong>) ainsi que l'onglet actif de la <code>LIVE VIEW</code> (<code>liveViewLooperTab</code> : <strong><code>SCENES</code></strong> ou <strong><code>LOOPER</code></strong>). À la réouverture, RigMatrix revient exactement sur votre environnement de jeu.</li>
+<li>Les anciens fichiers <code>.rigmatrix</code> restent 100 % rétrocompatibles (défaut : <code>GRAPH</code> / <code>SCENES</code> / Preset <code>000</code> Scène <code>1</code>).</li>
+</ul>
+</ul>
+<hr/>
+<h2 id="chapitre-2-architecture-rig-preset-scene-blocs-globaux-glb-vs-so-groupes-radio">Chapitre 2 — Architecture Rig / Preset / Scene, Blocs Globaux (<code>GLB</code> vs <code>S/O</code>) &amp; Groupes Radio</h2>
+<figure class="diagram-card"><img src="assets/arch_hierarchy.svg" alt="Hiérarchie Rig / Preset / Scene &amp; Groupes Radio"/><figcaption>Hiérarchie Rig / Preset / Scene &amp; Groupes Radio</figcaption></figure>
+<h3 id="21-les-3-niveaux-dun-concert-rigmatrix">2.1 Les 3 niveaux d'un concert <code>.rigmatrix</code></h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Niveau</th>
+<th>Portée</th>
+<th>Contenu principal</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. Rig (<code>.rigmatrix</code>)</strong></td>
+<td>Tout le concert</td>
+<td>128 Presets (<code>000..127</code>), bloc <code>&lt;RIG_GLOBAL&gt;</code> (modules <strong><code>S/O</code></strong> et <strong><code>GLB</code></strong> instanciés une seule fois en RAM et sur disque), <strong><code>Rig Global Groups</code></strong>, mapping PC (<code>PCMAP</code>), réglages réseau et état de vue (<code>mainViewMode</code>, <code>liveViewLooperTab</code>, <code>lastPreset</code>, <code>lastScene</code>).</td>
+</tr>
+<tr>
+<td><strong>2. Preset (<code>000..127</code>)</strong></td>
+<td>Un morceau / configuration</td>
+<td>Pool de modules locaux VST3/AU et internes, <strong><code>Preset Groups</code></strong>, <code>MIDI Modifiers</code>, cartes <strong><code>Pedalboard</code></strong> et 128 Scènes.</td>
+</tr>
+<tr>
+<td><strong>3. Scene (<code>1..128</code>)</strong></td>
+<td>Une partie (Intro, Couplet, Solo…)</td>
+<td><strong>Topologie nodale propre à chaque scène</strong> (câblage indépendant), état <code>Active / Bypass</code> des blocs locaux et globaux, gains In/Out, BPM initial de scène (<code>40..300</code>, <code>0</code> = non assigné) et snapshot binaire des modules locaux.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Setlist Manager (<code>File → Organize Presets (Copy / Swap / Move)...</code>) :</strong> réordonnez vos presets par glisser-déposer, utilisez <code>Copy/Paste</code> (duplication avec nouveaux UIDs uniques), <code>Swap</code> (échange de deux presets) ou <code>Clear</code> (remise à zéro avec confirmation).</li>
+<li><strong><code>Scene Revert</code> (<code>Preferences → Audio / MIDI Setup...</code>) :</strong></li>
+<ul>
+<li><strong><code>Scene Revert: ON (Reload saved scene)</code></strong> <em>(mode concert)</em> : recharge toujours l'état sauvegardé de la scène lorsque vous y revenez.</li>
+<li><strong><code>Scene Revert: OFF (Keep live edits)</code></strong> <em>(mode répétition / balance)</em> : conserve vos retouches en direct pendant que vous naviguez entre les scènes.</li>
+<li>Le CC système <strong><code>Revert All</code></strong> (<code>CC 18</code> par défaut) purge les modifications temporaires <strong>et</strong> restaure l'état binaire sauvegardé des blocs globaux (<code>S/O</code> / <code>GLB</code>), puis recharge la scène en affichant <code>"Scenes Reverted!"</code>.</li>
+</ul>
+<li><strong>Undo / Redo (<code>Cmd/Ctrl + Z</code> / <code>Cmd/Ctrl + Shift + Z</code>) :</strong> 30 niveaux d'annulation sur le graphe (purgés au changement de preset).</li>
+</ul>
+<h3 id="22-blocs-globaux-so-spillover-vs-glb-global-only">2.2 Blocs Globaux : <code>S/O</code> (Spillover) vs <code>GLB</code> (Global Only)</h3>
+<p>Promouvoir un module en bloc global lui attribue un identifiant <code>globalSpilloverId</code> (<code>1..99</code>) : il est stocké <strong>une seule fois</strong> dans <code>&lt;RIG_GLOBAL&gt;</code> (sans gonfler le fichier <code>.rigmatrix</code>) et partagé sur l'ensemble des 128 presets.</p>
+<ul>
+<li><strong><code>S/O</code> — Spillover (badge turquoise) :</strong></li>
+<ul>
+<li>Idéal pour les <strong>Delays, Reverbs et effets à queue sonore</strong>.</li>
+<li>Au bypass, le module reste alimenté par du silence pendant que le signal dry traverse sans coupure (<code>spillBuf</code>) : la queue sonore s'éteint naturellement.</li>
+<li>Dès que le niveau de sortie reste inférieur à <strong><code>-90 dBFS</code></strong> (<code>&lt; 0.0000316</code>) pendant ~500 ms (<code>24 000</code> samples @ 48 kHz), le moteur met le module en <strong>veille CPU automatique</strong> (sauf <strong><code>LOOPER6</code></strong>, qui continue toujours de tourner pour garder sa synchronisation d'horloge).</li>
+</ul>
+<li><strong><code>GLB</code> — Global Only (badge bleu) :</strong></li>
+<ul>
+<li>Idéal pour un <strong>compresseur master, <code>Click</code>, <code>BackingTrack</code> ou EQ global</strong>.</li>
+<li>Partagé sur les 128 presets, mais coupe net au bypass (pas de spillover ni de veille <code>-90 dBFS</code>).</li>
+</ul>
+</ul>
+<h3 id="23-groupes-radio-rig-global-groups-vs-preset-groups">2.3 Groupes Radio (<code>Rig Global Groups</code> vs <code>Preset Groups</code>)</h3>
+<p>Les groupes implémentent une <strong>exclusion mutuelle (radio)</strong> : activer un membre passe automatiquement tous les autres membres du groupe en bypass (y compris les partenaires liés par CC / FAMC).</p>
+<p>Dans la fenêtre <strong><code>Groups</code></strong> (en-tête sélecteur <code>Scope</code>), deux portées sont disponibles :</p>
+<ol>
+<li><strong><code>Scope: Rig Global Groups (S/O Modules)</code></strong> — s'applique à <strong>tout le concert</strong> et ne liste que les modules globaux (<code>[S/O #&lt;id&gt;]</code>).</li>
+<li><strong><code>Scope: Preset Groups (Active Preset)</code></strong> — s'applique au <strong>preset actif</strong> et permet de regrouper librement des modules <strong>locaux</strong> ET des modules <strong>globaux <code>[S/O]</code></strong>.</li>
+</ol>
+<p>Vous pouvez renommer chaque groupe directement pour documenter votre Rig (ex. <em>"Main Delays"</em>, <em>"Drives Lead"</em>).</p>
+<h4 id="exemple-concret-à-3-modules-superposition-rig-group-preset-group">Exemple concret à 3 modules (superposition <code>Rig Group</code> + <code>Preset Group</code>)</h4>
+<ul>
+<li>Vous avez <strong>2 délais globaux <code>S/O</code></strong> (<em>Delay 1 — Digital</em> <code>[S/O #1]</code> et <em>Delay 2 — Tape</em> <code>[S/O #2]</code>) placés dans un <strong><code>Rig Global Group</code></strong> <em>"Main Delays"</em> : ils sont exclusifs sur les <strong>128 presets</strong>.</li>
+<li>Dans le preset <strong><code>004 Lead</code></strong>, vous ajoutez un <strong>3e délai local</strong> (<em>Delay 3 — Shimmer</em>), puis vous créez un <strong><code>Preset Group</code></strong> contenant <em>Delay 2</em> (<code>[S/O #2]</code>) et <em>Delay 3</em> (<code>[LOCAL]</code>).</li>
+<li>Résultat : dans <code>004 Lead</code>, activer <em>Delay 3</em> coupe automatiquement <em>Delay 2</em> (via le <code>Preset Group</code>), tandis que <em>Delay 1</em> et <em>Delay 2</em> restent toujours mutuellement exclusifs partout dans le concert (via le <code>Rig Global Group</code>).</li>
+</ul>
+<hr/>
+<h2 id="chapitre-3-hiérarchie-du-bpm-signature-rythmique-click-global">Chapitre 3 — Hiérarchie du BPM, Signature Rythmique &amp; <code>Click</code> Global</h2>
+<figure class="diagram-card"><img src="assets/bpm_hierarchy.svg" alt="Hiérarchie BPM &amp; Signature Rythmique"/><figcaption>Hiérarchie BPM &amp; Signature Rythmique</figcaption></figure>
+<h3 id="31-ordre-de-priorité-exact-du-mastertempoengine">3.1 Ordre de priorité exact du <code>MasterTempoEngine</code></h3>
+<p><code>MasterTempoEngine</code> est l'horloge maître unique et lock-free (BPM borné à <strong><code>40.0 – 300.0</code></strong>, position continue <code>ppqPosition</code>, signature <code>timeSigNum</code> / <code>2^timeSigDen</code>) :</p>
+<ol>
+<li><strong>Stage Network Master (LAN)</strong> — si la machine est <strong>Slave</strong> et synchronisée (<code>isSyncedToMaster</code>), le BPM réseau écrase le tempo local et verrouille le <code>Click</code> (<code>externalClockLocked = true</code>).</li>
+<li><strong><code>BackingTrack</code> en lecture avec Tempo Map (<code>.mid</code> / <code>Auto .MID</code>)</strong> — passe <code>isDrivenByTrack = true</code> et pilote directement <code>ppqPosition</code>, <code>bpm</code> et la signature rythmique à partir des événements méta MIDI.</li>
+<li><strong><code>BackingTrack</code> en lecture en mode Manuel</strong> — passe <code>isDrivenByTrack = true</code> et pilote <code>ppqPosition</code>, <code>bpm</code> et la signature manuelle du morceau.</li>
+<li><strong>Mode Autonome (<code>!isDrivenByTrack</code>) :</strong></li>
+<ul>
+<li><strong>BPM initial de Scène</strong> (<code>40..300</code>, <code>0</code> = non assigné) : appliqué au rappel de scène et recale <code>ppqPosition</code> sur le temps suivant (<code>floor(ppq) + 1.0</code>).</li>
+<li><strong><code>Tap Tempo</code></strong> (<code>2 à 5 taps</code> configurables, timeout <code>1500 ms</code>, intervalle mini <code>180 ms</code>, filtrage médian des valeurs aberrantes à <strong>±12 %</strong>) : prend la priorité pendant <code>1500 ms</code> sur l'horloge MIDI entrante.</li>
+<li><strong><code>MIDI Clock</code> entrant (24 PPQN)</strong> : lissé (<code>0.85 * ancien + 0.15 * instantané</code>) entre <code>40</code> et <code>300 BPM</code>.</li>
+</ul>
+</ol>
+<h3 id="32-consommateurs-synchronisés">3.2 Consommateurs synchronisés</h3>
+<ul>
+<li><strong><code>Click</code> Global</strong> (publie sa signature rythmique dans <code>MasterTempoEngine</code> lorsque <code>!isDrivenByTrack</code>),</li>
+<li><strong><code>LOOPER6</code></strong> (grille de mesures calée sur <code>ppqPosition</code> + time-stretch automatique WSOLA Keep-Pitch),</li>
+<li><strong><code>AudioPlayHead</code></strong> (transmis aux plugins VST3/AU hôtes : delays, tremolos, arpégiateurs, modulations),</li>
+<li><strong><code>MIDI Clock Out</code> (24 PPQN)</strong> (pour pédales externes et boîtes à rythmes),</li>
+<li><strong>Machines <code>Slaves</code> réseau</strong> (BPM, numéro de battement et MIDI transmis même en cas de <em>SR Mismatch</em>).</li>
+</ul>
+<h3 id="33-module-click-global-mono">3.3 Module <code>Click</code> Global (mono)</h3>
+<ul>
+<li><strong>Redémarrage propre :</strong> repart toujours sur le temps 1 lors du passage <code>BYP → ON</code>, et continue sans coupure entre les scènes.</li>
+<li><strong>Paramètres :</strong></li>
+<ul>
+<li><code>Beats/Bar</code> (<code>1..32</code>, défaut <code>4</code>) et <code>Beat Unit</code> (<code>1</code> ronde, <code>2</code> blanche, <code>4</code> noire <em>(défaut)</em>, <code>8</code> croche, <code>16</code> double-croche),</li>
+<li><code>Timbre</code> : <code>Soft Sine</code>, <code>Woodblock</code> <em>(défaut)</em>, <code>Cowbell</code>,</li>
+<li><code>Normal Freq</code> / <code>Accent Freq</code> (<code>250 – 3500 Hz</code>, défauts <code>800 Hz</code> / <code>1600 Hz</code>),</li>
+<li><code>Normal Vol</code> (<code>-6.0 dB</code>), <code>Accent Vol</code> (<code>0.0 dB</code>), <code>Master Vol</code> (<code>-6.0 dB</code>, plage <code>-60..+6 dB</code>, <code>&lt;= -59.9</code> = mute).</li>
+</ul>
+<li><strong>Mode esclave réseau :</strong> les sélecteurs de signature se verrouillent et le clic suit directement les tops réseau du Master sans dérive.</li>
+</ul>
+<hr/>
+<h2 id="chapitre-4-canevas-nodal-clonage-global-output-eq-pedalboard-live-view-scenes-looper">Chapitre 4 — Canevas Nodal, Clonage, <code>Global Output EQ</code>, <code>Pedalboard</code> &amp; <code>Live View</code> (<code>SCENES</code> / <code>LOOPER</code>)</h2>
+<h3 id="41-ergonomie-du-canevas-graph">4.1 Ergonomie du canevas (<code>GRAPH</code>)</h3>
+<ul>
+<li><strong>Anatomie d'un bloc :</strong> ports <strong>turquoise</strong> (gauche) = Entrées audio ; ports <strong>orange</strong> (droite) = Sorties audio ; port <strong>jaune</strong> (bas du <code>Noise Gate</code>) = Entrée <em>Sidechain Key</em> ; croix rouge = suppression (le plugin est retiré dans le pool mémoire anti-crash).</li>
+<li><strong>Câblage &amp; Repatching :</strong> tirez d'une sortie vers une entrée. Saisissez l'un des <strong>anneaux d'extrémité</strong> d'un câble existant pour le rebrancher ailleurs sans le supprimer, ou cliquez sur la <strong>croix rouge centrale</strong> pour le déconnecter.</li>
+<li><strong>Lasso &amp; Zoom :</strong> glissez dans le vide pour sélectionner et déplacer plusieurs blocs ensemble. <strong><code>Cmd/Ctrl + Molette</code></strong> pour zoomer (<strong>40 % à 160 %</strong>).</li>
+<li><strong>Menu <code>Canvas</code> :</strong></li>
+<ul>
+<li><code>Presets / Scenes Sidebar</code>, <code>Telemetry &amp; Network Sidebar</code>,</li>
+<li><code>Hide Unwired Audio Modules</code>, <code>Hide MIDI Modules</code>,</li>
+<li><code>Auto-Fit I/O Block Width</code>,</li>
+<li><code>Start on Last Preset / Scene</code>,</li>
+<li><code>Live View</code> (<code>Cmd/Ctrl + L</code>), <code>Fullscreen</code> (<code>Cmd/Ctrl + F</code>).</li>
+</ul>
+</ul>
+<h3 id="42-clonage-inter-fenêtres-global-output-eq">4.2 Clonage inter-fenêtres &amp; <code>Global Output EQ</code></h3>
+<ul>
+<li><strong>Clonage par glisser-déposer :</strong> glissez l'icône des <strong>deux carrés superposés</strong> (barre supérieure d'une fenêtre de module) vers une autre fenêtre du même type pour cloner tous ses réglages DSP, sa couleur et ses assignations MIDI.</li>
+<li><strong><code>Global Output EQ</code> :</strong> cliquez sur le bouton <strong><code>EQ</code></strong> du bloc <strong><code>Audio Output</code></strong> pour ouvrir l'égaliseur paramétrique 9 bandes master indépendant des presets, avec gestion de profils matériels sauvegardés (ex. <em>FRFR</em>, <em>Wedge</em>, <em>Studio</em>, persistés dans <code>RigMatrix_Hardware.xml</code>).</li>
+</ul>
+<h3 id="43-vue-pedalboard">4.3 Vue <code>PEDALBOARD</code></h3>
+<ul>
+<li>Vue principale <code>1</code> : affiche vos plugins et modules épinglés (par preset) sous forme de cartes HD avec bouton de bypass et ouverture directe de l'éditeur.</li>
+<li>Bouton <strong><code>+ Pedals...</code></strong> pour épingler/retirer des modules (hors <code>Audio Input/Output</code>).</li>
+<li>Tailles de cartes <strong><code>S</code> / <code>M</code> / <code>L</code> / <code>XL</code></strong> (<code>160</code>, <code>220</code>, <code>290</code>, <code>370 px</code>, sauvegardées dans les préférences matérielles).</li>
+</ul>
+<h3 id="44-vue-live-view-cmdctrl-l-onglets-scenes-looper">4.4 Vue <code>LIVE VIEW</code> (<code>Cmd/Ctrl + L</code>) — Onglets <code>SCENES</code> &amp; <code>LOOPER</code></h3>
+<ul>
+<li>Bandeau supérieur : navigation Preset <code>&lt;</code> / <code>&gt;</code>, nom du Preset et de la Scène actifs, charge <strong><code>CPU: X.X %</code></strong>, accordeur galvanométrique compact, et sélecteur d'onglets <strong><code>SCENES</code></strong> / <strong><code>LOOPER</code></strong>.</li>
+<li>**Onglet <code>SCENES</code> <em>(défaut)</em> :** grille tactile 4 colonnes des scènes (8 scènes en mode <code>FAMC</code>, jusqu'à 128 en <code>Standard MIDI</code>).</li>
+<li><strong>Onglet <code>LOOPER</code> :</strong> affiche <strong>directement en plein écran l'interface complète du <code>LOOPER6</code></strong> (une instance <code>Editor</code> dédiée, sans aucun conflit avec l'éventuelle fenêtre flottante du graphe). Si aucun <code>LOOPER6</code> n'est présent dans le Rig, un message guide l'utilisateur (<em>"No LOOPER6 module in current Rig — add one in Patch Editor"</em>). L'onglet sélectionné est mémorisé dans le <code>.rigmatrix</code>.</li>
+<li><strong>Accordeur plein écran (<code>TUNER</code> / <code>Échap</code>) :</strong> engager l'accordeur coupe automatiquement la sortie audio (<code>tunerMuteActive</code>) et agrandit le galvanomètre en plein écran dans la <code>LIVE VIEW</code> (hors <code>LIVE VIEW</code>, une fenêtre flottante s'ouvre). Appuyer sur <strong><code>Échap</code></strong> ferme l'accordeur et <strong>restaure immédiatement</strong> l'onglet actif (<code>SCENES</code> ou <code>LOOPER</code>).</li>
+</ul>
+<hr/>
+<h2 id="chapitre-5-looper6-le-looper-6-pistes-4-sections-abcd-de-scène-composition">Chapitre 5 — <code>LOOPER6</code> : Le Looper 6 Pistes × 4 Sections (<code>A/B/C/D</code>) de Scène &amp; Composition</h2>
+<figure class="diagram-card"><img src="assets/looper6_studio.svg" alt="LOOPER6 — 6 Tranches × 4 Sections, Grille Maître &amp; Auto-Rec"/><figcaption>LOOPER6 — 6 Tranches × 4 Sections, Grille Maître &amp; Auto-Rec</figcaption></figure>
+<p><code>LOOPER6</code> est un looper multipiste temps réel <strong>lock-free</strong> conçu pour la scène : <strong>6 pistes stéréo indépendantes × 4 sections (<code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>) = 24 boucles stéréo</strong> (jusqu'à 32 mesures / 64 s par slot si ≥ 16 Go RAM, sinon 32 s).</p>
+<h3 id="51-les-6-tranches-indépendantes-code-couleur">5.1 Les 6 tranches indépendantes &amp; code couleur</h3>
+<p>Chaque tranche possède une couleur dédiée (barre d'accent, contour, titre, LED, mini-curseur et forme d'onde principale) :</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Tranche</th>
+<th>Couleur</th>
+<th>Hex</th>
+<th>CCs par défaut (<code>SEL / REC / DEL / PLAY</code>)</th>
+<th>Paire <code>Audio out</code> (Multi-Out)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>TRK 1</code></strong></td>
+<td>Turquoise</td>
+<td><code>#2ec4b6</code></td>
+<td><code>CC 104 / 105 / 106 / 107</code></td>
+<td><code>1-2</code></td>
+</tr>
+<tr>
+<td><strong><code>TRK 2</code></strong></td>
+<td>Bleu ciel</td>
+<td><code>#4ea8de</code></td>
+<td><code>CC 108 / 109 / 110 / 111</code></td>
+<td><code>3-4</code></td>
+</tr>
+<tr>
+<td><strong><code>TRK 3</code></strong></td>
+<td>Orange</td>
+<td><code>#ff9f1c</code></td>
+<td><code>CC 112 / 113 / 114 / 115</code></td>
+<td><code>5-6</code></td>
+</tr>
+<tr>
+<td><strong><code>TRK 4</code></strong></td>
+<td>Jaune doré</td>
+<td><code>#e9c46a</code></td>
+<td><code>CC 116 / 117 / 118 / 119</code></td>
+<td><code>7-8</code></td>
+</tr>
+<tr>
+<td><strong><code>TRK 5</code></strong></td>
+<td>Violet</td>
+<td><code>#9b5de5</code></td>
+<td><code>CC 120 / 121 / 122 / 123</code></td>
+<td><code>9-10</code></td>
+</tr>
+<tr>
+<td><strong><code>TRK 6</code></strong></td>
+<td>Rose corail</td>
+<td><code>#f15bb5</code></td>
+<td><code>CC 124 / 125 / 126 / 127</code></td>
+<td><code>11-12</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Mini-curseur par tranche :</strong> affiché juste sous le titre. Il <strong>continue d'avancer en silence même en <code>STOP</code></strong> (avance fantôme) afin que la piste la plus longue serve en permanence de guide rythmique et de référence de phase.</li>
+<li><strong>Boutons par tranche :</strong></li>
+<ul>
+<li><strong><code>SEL</code></strong> : sélectionne la tranche (focus forme d'onde + cible des paramètres MIDI <code>Selected Track Volume</code> et <code>Selected Track Pan</code>). Enclencher <code>REC</code> sélectionne automatiquement la piste.</li>
+<li><strong><code>REC</code></strong> <em>(états dynamiques : <code>REC</code>, <code>REC...</code>, <code>ARM</code>, <code>WAIT...</code>, <code>OVD?</code>, <code>OVD</code>)</em> : arme / enregistre / overdub calé sur la mesure avec micro-fondu 5 ms.</li>
+<li><strong><code>DEL</code></strong> <em>(états dynamiques : <code>DEL</code>, <code>DEL?</code>, <code>CNCL</code>, <code>UNDO</code>)</em> : annule un enregistrement en cours (<code>CNCL</code>), restaure la prise précédente (<code>UNDO</code>), ou arme la suppression en <strong>fin de boucle</strong> avec fade-out 5 ms (<code>DEL?</code>) — <strong>double-appui &lt; 300 ms</strong> pour suppression immédiate.</li>
+<li><strong><code>PLAY / STOP</code></strong> <em>(états dynamiques : <code>PLAY</code>, <code>PLAY?</code>, <code>STOP</code>, <code>STOP?</code>)</em> :</li>
+<ul>
+<li><em>Appui simple</em> : arme l'arrêt (fade-out 5 ms sur le temps 1 de la boucle suivante).</li>
+<li><em>Double-appui rapide (<code>&lt; 300 ms</code>)</em> : arrêt d'urgence immédiat (fade-out 5 ms).</li>
+<li><em>Reprise (<code>PLAY</code>)</em> : verrouillée en phase sur la piste la plus longue (ou sur la mesure courante du Click si aucune autre boucle n'existe).</li>
+</ul>
+</ul>
+<li><strong><code>Start Sync</code> :</strong> <strong><code>Instant</code></strong> <em>(défaut, reprise immédiate calée en phase)</em> ou <strong><code>Next Bar</code></strong> <em>(attend la mesure suivante)</em>.</li>
+<li><strong><code>Mono In</code></strong> <em>(activé par défaut)</em> : duplique l'entrée 1 vers <code>L</code> et <code>R</code> pour une guitare mono.</li>
+<li><strong><code>Multi-Out (12ch)</code> &amp; <code>Audio out</code> :</strong> en mode Stereo Mix <em>(défaut)</em>, tout sort sur <code>Out 1-2</code>. En mode <code>Multi-Out (12ch)</code>, les 12 sorties sont numérotées dans le graphe (<code>1L/1R</code> à <code>6L/6R</code>) et chaque tranche choisit sa paire stéréo <strong><code>Audio out</code></strong> (<code>1-2</code>, <code>3-4</code>, <code>5-6</code>, <code>7-8</code>, <code>9-10</code>, <code>11-12</code> — plusieurs tranches peuvent partager la même paire).</li>
+<li><strong><code>Selected Track Volume</code> (<code>selTrkVol</code>) &amp; <code>Selected Track Pan</code> (<code>selTrkPan</code>) :</strong> un seul paramètre MIDI exposé chacun, pilotant uniquement la tranche <code>SEL</code> avec **rattrapage doux (<em>soft-takeover</em>)<strong> et témoin </strong>point orange** tant que la pédale n'a pas croisé la valeur mémorisée (seuil <code>±0.04</code>).</li>
+<li><strong>Continuité en <code>BYP</code> :</strong> lorsque le bloc <code>LOOPER6</code> est bypassé, un fade-out de <strong>5 ms</strong> coupe uniquement sa sortie audio — l'horloge, les curseurs, les sections <code>A/B/C/D</code> et la pré-capture continuent de tourner (jamais de veille CPU même en <code>S/O</code>).</li>
+</ul>
+<h3 id="52-les-4-sections-globales-a-b-c-d-loverdub-par-slot">5.2 Les 4 Sections Globales (<code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>) &amp; l'Overdub par slot</h3>
+<ul>
+<li>Basculez entre <strong><code>A</code></strong>, <strong><code>B</code></strong>, <strong><code>C</code></strong>, <strong><code>D</code></strong> (<code>CC 100..103</code> par défaut) : le bouton clignote pendant l'attente, puis les 6 pistes <strong>et</strong> le <code>BackingTrack</code> (en mode <code>Loop</code>) basculent <strong>au sample exact de la fin de boucle</strong> via <code>SectionSyncBus</code>.</li>
+<li><strong>Pré-armement <code>REC</code> inter-sections (<code>A → B</code>) :</strong> appuyer sur <code>REC</code> pendant qu'une transition de section est en attente arme la piste pour démarrer l'enregistrement dès le sample 0 de la nouvelle section (<code>B</code>), sans polluer la section sortante (<code>A</code>). Appuyer sur <code>DEL</code> (<code>CNCL</code>) annule ce pré-armement.</li>
+<li><strong>Overdub illimité (<code>OVD</code>) + <code>UNDO</code> par slot :</strong> chaque combinaison <code>(Tranche 1..6, Section A..D)</code> possède son propre buffer Undo (copie avant overdub ou avant quantification <code>Auto Pocket</code>). <em>Note : l'overdub est bloqué pendant qu'une boucle est étirée par WSOLA (<code>|BPM − recBPM| ≥ 0.05</code>) afin d'éviter toute corruption de grille.</em></li>
+</ul>
+<h3 id="53-la-fenêtre-principale-afficheur-superposé-grille-maître">5.3 La fenêtre principale : Afficheur superposé &amp; Grille Maître</h3>
+<ul>
+<li>La boucle la plus longue de la section active est automatiquement identifiée comme <strong>référence de grille (<code>[Ref: TRK X]</code>)</strong>.</li>
+<li>Elle apparaît <strong>en filigrane translucide</strong> sur 100 % de la largeur (même si la tranche sélectionnée est vide !) avec les lignes et numéros de mesures (<code>1</code>, <code>2</code>, <code>3</code>…).</li>
+<li>La tranche sélectionnée s'affiche par-dessus <strong>à son échelle temporelle réelle</strong> (ex. une boucle de 2 mesures occupe 50 % d'une boucle maître de 4 mesures) avec un <strong>double curseur synchronisé</strong> (curseur couleur de la piste sélectionnée + curseur référence de la boucle maître).</li>
+</ul>
+<h3 id="54-quantification-auto-pocket-time-stretch-wsola-keep-pitch">5.4 Quantification, <code>Auto Pocket</code> &amp; Time-Stretch WSOLA Keep-Pitch</h3>
+<ul>
+<li><strong>Quantification :</strong> <code>Off</code> (libre à 100 %), <code>Bar Only</code> <em>(défaut : cale début/fin de boucle sur la mesure)</em>, <code>1/8</code> (croche), <code>1/16</code> (double-croche).</li>
+<li><strong>Curseur <code>Strength</code> (<code>0..100 %</code>, défaut <code>75 %</code>)</strong> et mode <strong><code>Auto Pocket</code></strong> <em>(activé par défaut)</em> :</li>
+<ul>
+<li>En arrière-plan (zéro impact audio), un détecteur d'attaques <strong>HPF &gt; 1,8 kHz</strong> mesure le <strong>décalage médian</strong> du guitariste.</li>
+<li>Une <strong>zone morte de ±18 ms</strong> autour de ce pocket préserve le jeu <em>"au fond du temps"</em> (<em>laid-back</em>) ; seules les attaques réellement hors-grille sont recalées aux passages à zéro par crossfade 5 ms. La prise brute est conservée pour <strong><code>UNDO</code></strong>.</li>
+</ul>
+<li><strong>WSOLA Keep-Pitch automatique :</strong> dès que le BPM du Rig change (<code>|BPM − recordedBpm| ≥ 0.05</code>, plage <code>0.5×</code> à <code>2.0×</code>), chaque boucle suit le Click <strong>sans altérer la hauteur de la guitare</strong> : fenêtre <strong>Hann complémentaire exacte</strong> (<code>wB = 1.0 − wA</code>), grain <strong><code>64 ms</code></strong>, hop <strong><code>32 ms</code></strong>, recherche de corrélation de phase <strong><code>±13 ms</code></strong> (fenêtre <code>16 ms</code>, pas <code>4</code>). À BPM identique, la lecture est directe bit-à-bit (0 surcoût CPU).</li>
+</ul>
+<h3 id="55-déclenchement-audio-auto-rec-beat-1-vs-pickup-anacrouse">5.5 Déclenchement audio <code>Auto-Rec</code> (<code>Beat 1</code> vs <code>+ Pickup</code> Anacrouse)</h3>
+<ul>
+<li><strong>Décochée par défaut</strong> (<code>Auto-Rec</code>) pour préserver le comportement standard tant qu'on ne l'active pas.</li>
+<li><strong>Triple protection anti-frottement :</strong> filtre passe-bande 1er ordre <strong><code>120 Hz – 2,5 kHz</code></strong> + enveloppe 5 ms + <strong>maintien <code>45 ms</code></strong> au-dessus du seuil (<code>-55.0</code> à <code>-10.0 dB</code>, défaut <strong><code>-32.0 dB</code></strong>, hystérésis <code>0.7×</code>) → ignore les clics de médiator et bruits de main gauche sur son saturé. LED <strong>verte</strong> de validation de signal + libellé <strong><code>WAIT...</code></strong> sur le bouton <code>REC</code> armé.</li>
+<li><strong>Buffer circulaire continu de <code>4,0 s</code> :</strong></li>
+<ul>
+<li><strong><code>Beat 1</code></strong> : si l'attaque survient dans la 1re moitié de la mesure, recule exactement jusqu'au temps 1 (zéro mesure vide). Si elle survient dans la 2e moitié, attend le temps 1 suivant.</li>
+<li><strong><code>+ Pickup</code> (Anacrouse)</strong> : si l'attaque survient dans la 2e moitié de la mesure (levée), démarre la boucle principale pile sur le temps 1 suivant et <strong>place automatiquement la levée à la fin de la boucle</strong> (jusqu'à une demi-mesure) pour des enchaînements naturels.</li>
+</ul>
+</ul>
+<h3 id="56-canal-midi-dédié-détection-de-conflit">5.6 Canal MIDI dédié &amp; Détection de conflit</h3>
+<ul>
+<li><strong>Canal MIDI par défaut : <code>MIDI Ch 16</code></strong> (<code>1..16</code>, sans <code>Omni</code> — le <strong>Canal Système</strong> réservé de RigMatrix est automatiquement exclu de la liste pour éviter tout conflit).</li>
+<li><strong>Alerte au chargement d'un <code>.rigmatrix</code> :</strong> si le canal configuré sur un <code>LOOPER6</code> entre en conflit avec des modifiers, CCs de bypass ou <code>PCMAP</code>, RigMatrix affiche une boîte de dialogue native recommandant de changer de canal.</li>
+<li><strong>Table complète des 28 CCs par défaut (tous reconfigurables via <code>MIDI Map</code>, déclenchement <code>CC &gt;= 64</code>) :</strong></li>
+<ul>
+<li><code>CC 100</code> → Section <strong><code>A</code></strong>, <code>CC 101</code> → Section <strong><code>B</code></strong>, <code>CC 102</code> → Section <strong><code>C</code></strong>, <code>CC 103</code> → Section <strong><code>D</code></strong></li>
+<li><code>CC 104..107</code> → <code>TRK 1</code> (<code>SEL / REC / DEL / PLAY</code>)</li>
+<li><code>CC 108..111</code> → <code>TRK 2</code> (<code>SEL / REC / DEL / PLAY</code>)</li>
+<li><code>CC 112..115</code> → <code>TRK 3</code> (<code>SEL / REC / DEL / PLAY</code>)</li>
+<li><code>CC 116..119</code> → <code>TRK 4</code> (<code>SEL / REC / DEL / PLAY</code>)</li>
+<li><code>CC 120..123</code> → <code>TRK 5</code> (<code>SEL / REC / DEL / PLAY</code>)</li>
+<li><code>CC 124..127</code> → <code>TRK 6</code> (<code>SEL / REC / DEL / PLAY</code>)</li>
+</ul>
+</ul>
+<hr/>
+<h2 id="chapitre-6-guide-des-20-autres-modules-internes-rigmatrix">Chapitre 6 — Guide des 20 Autres Modules Internes RigMatrix</h2>
+<p>RigMatrix intègre <strong>21 modules internes</strong> (<code>Doud / RigMatrix</code> dans <code>Scan VST3/AU</code> : <code>LOOPER6</code> détaillé au chapitre 5 + les 20 variantes ci-dessous) :</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Module (Mono / Stéréo)</th>
+<th>Rôle &amp; Paramètres exacts</th>
+<th>Réglage type</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>Backing Track (Stereo)</code></strong></td>
+<td>Lecteur playlist (<code>WAV, AIFF, FLAC, OGG, MP3, M4A</code>). <code>Output Gain</code> (<code>-60..+12 dB</code>), <code>Stop at Track End</code> <em>(défaut ON)</em>, mode <strong><code>Loop</code></strong> (pré-chargement RAM <code>≤ 5 min</code>, micro-crossfade <strong><code>4 ms</code></strong>), tags uniques <strong><code>A/B/C/D</code></strong>, option <strong><code>Auto A-D</code></strong> (mappe les 4 premières pistes), <strong><code>1-Bar Count-In</code></strong>, Tempo Map <strong><code>.mid</code></strong> (liaison auto si même nom) et générateur <strong><code>Auto .MID</code></strong> (<code>480 TPQ</code>, flux double-bande kick 150 Hz + snare, <code>68..168 BPM</code>, détection <code>3/4</code> vs <code>4/4</code> vs <code>6/8</code>). Synchro bidirectionnelle <code>SectionSyncBus</code> avec <code>LOOPER6</code>.</td>
+<td>Activer <code>Loop</code> + <code>Auto A-D</code> pour piloter couplet/refrain en direct avec <code>LOOPER6</code>.</td>
+</tr>
+<tr>
+<td><strong><code>Click (Metronome Mono)</code></strong></td>
+<td>Métronome global <code>Beats/Bar</code> (<code>1..32</code>), <code>Beat Unit</code> (<code>/1.. /16</code>), <code>Timbre</code> (<code>Soft Sine</code>, <code>Woodblock</code>, <code>Cowbell</code>), fréquences (<code>250..3500 Hz</code>), volumes Normal/Accent/Master (<code>-60..+6 dB</code>).</td>
+<td><code>Woodblock</code>, <code>Accent 1600 Hz (0 dB)</code>, <code>Normal 800 Hz (-6 dB)</code>.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo Parallel Mixer</code></strong></td>
+<td>Mélange <code>In 1/2</code> (Main) et <code>In 3/4</code> (Parallel). <strong><code>Mix</code></strong> (<code>0..100 %</code>, défaut <code>50 %</code>), <strong><code>Output Level</code></strong> (<code>-12..+12 dB</code>).</td>
+<td>Reverb/Delay 100 % Wet sur <code>In 3/4</code>, <code>Mix 25 %</code>.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo Feedback Loop</code></strong></td>
+<td>Boucle <code>Snd/Ret</code> douce avec saturation <code>tanh</code>. <strong><code>Feedback</code></strong> (<code>0..100 %</code>, défaut <code>35 %</code>).</td>
+<td>Delay auto-oscillant contrôlé.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo UltraFeedback Loop</code></strong></td>
+<td>Boucle <code>Snd/Ret</code> étendue. <strong><code>Feedback</code></strong> (<code>0..150 %</code>, défaut <code>75 %</code>), <strong><code>Ceiling</code></strong> (<code>-12..+12 dB</code>, défaut <code>+6 dB</code>).</td>
+<td><code>Feedback 110–130 %</code> + <code>Ceiling +3 dB</code> pour des nappes <em>Freeze</em>.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo Noise Gate (Sidechain)</code></strong></td>
+<td><strong><code>Threshold</code></strong> (<code>-90..0 dB</code>, <code>-45</code>), <strong><code>Hysteresis</code></strong> (<code>-20..0 dB</code>, <code>-6</code>), <strong><code>Reduction</code></strong> (<code>-100..0 dB</code>), <strong><code>Attack</code></strong> (<code>0.1..50 ms</code>, <code>0.5</code>), <strong><code>Hold</code></strong> (<code>0..500 ms</code>, <code>40</code>), <strong><code>Release</code></strong> (<code>5..1000 ms</code>, <code>120</code>), <strong><code>SC LowCut</code></strong> (<code>20..500 Hz</code>, <code>85</code>), <strong><code>SC HighCut</code></strong> (<code>500..20000 Hz</code>, <code>4500</code>), <strong><code>Lookahead</code></strong> (<code>1.5 ms</code>, ON par défaut), entrée jaune <strong><code>Key</code></strong>.</td>
+<td>Guitare claire directe sur <code>Key</code> pour ouvrir un Gate placé après un ampli high-gain.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo 9-Band Parametric EQ</code></strong></td>
+<td>9 bandes (<code>1:LC</code> à <code>9:HC</code>, fréquences défaut <code>80..12000 Hz</code>), gain <strong><code>-15..+15 dB</code></strong>, Q <strong><code>0.3..18.0</code></strong>, pentes <strong><code>6..24 dB/oct</code></strong>, <code>Output Gain</code> (<code>-60..+15 dB</code>), FFT temps réel (double-clic active/coupe, molette ajuste Q).</td>
+<td>Coupe-bas <code>80 Hz</code> + léger creux <code>3200 Hz</code> pour adoucir une IR.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo A/B Box (Router)</code></strong></td>
+<td>Routeur sans clic (rampe <strong><code>2 ms</code></strong>) <code>1→2</code> (<code>Out A/B</code>) ou <code>2→1</code> en mode <strong><code>Rev</code></strong> (<code>In A/B</code> pour commuter deux guitares).</td>
+<td>Switch Guitare A / Guitare B en <code>Rev</code>.</td>
+</tr>
+<tr>
+<td><strong><code>PanBox (Mono -&gt; Stereo)</code></strong></td>
+<td>Panoramique Mono → Stéréo à puissance constante <strong><code>-3 dB</code></strong> au centre (lissage <code>4 ms</code>), <code>Pan</code> (<code>-1.0..+1.0</code>).</td>
+<td>Placer deux pistes rythmiques à <code>-0.7</code> / <code>+0.7</code>.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo Matrix Mixer</code></strong></td>
+<td>Matrice de routage <strong><code>1..32</code> tranches</strong> (jusqu'à 64 ch), mode <strong><code>Reverse</code></strong>, noms et couleurs dynamiques des blocs connectés, <code>Gain</code> (<code>-60..+12 dB</code>), <code>Pan</code> (<code>-1..+1</code>), <code>Bypass</code> par tranche, routages <code>mx_rt_{i}_{o}</code>.</td>
+<td>Mixage in-ear / stems ou dispatching d'effets parallèles multiples.</td>
+</tr>
+<tr>
+<td><strong><code>Mono / Stereo FX Loop (Hardware)</code></strong></td>
+<td>Insert matériel vers une boucle externe (ouverture auto des ports carte son), <code>Send Gain</code> / <code>Return Gain</code> (<code>-60..+12 dB</code>).</td>
+<td>Intégrer une pédale analogique favorite dans le graphe.</td>
+</tr>
+<tr>
+<td><strong><code>MIDI Message Block</code></strong></td>
+<td>Listes <code>ON Messages</code> / <code>OFF Messages</code> (9 types MIDI dont SysEx) + asservissement <strong><code>Link to Block (FAMC)</code></strong> (voir Chapitre 8).</td>
+<td>Déclencher une pédale MIDI externe ou changer le canal d'un ampli au passage de scène.</td>
+</tr>
+</tbody></table></div>
+<hr/>
+<h2 id="chapitre-7-réseau-stage-network-foh-sync">Chapitre 7 — Réseau <code>Stage Network &amp; FOH Sync</code></h2>
+<figure class="diagram-card"><img src="assets/network_audio_routing.svg" alt="Câblage Audio Stage Network &amp; FOH Sync"/><figcaption>Câblage Audio Stage Network &amp; FOH Sync</figcaption></figure>
+<p>Accessible via <strong><code>Preferences → Stage Network &amp; FOH Sync (Multi-Band / Click / Audio IP)...</code></strong> (UDP port <strong><code>47788</code></strong>, signature <code>'RGMX'</code>).</p>
+<h3 id="71-isolation-cryptographique-élection-master-mode-régie-foh">7.1 Isolation cryptographique, élection Master &amp; Mode Régie <code>FOH</code></h3>
+<ul>
+<li><strong><code>Band Name</code> + <code>Passphrase</code> :</strong> isolation cryptographique <strong>SipHash-2-4</strong> (dérivation <code>bandHash</code> + <code>bandSecret</code> + clés de session 128 bits par <code>epoch</code>/<code>token</code>). Chaque paquet est authentifié par un tag SipHash-2-4.</li>
+<li><strong>Priorité Master (<code>1..999</code>, <code>1</code> = la plus haute) :</strong> élection et résolution automatique des conflits d'époque/priorité.</li>
+<li><strong>Mode Régie <code>FOH</code> multi-groupes :</strong> s'active automatiquement si plusieurs groupes sont cochés (ou forcé). La machine reste <strong>Slave stricte</strong>, affiche un sélecteur de contexte groupe dans la barre latérale droite, <strong>bloque le MIDI entrant par défaut</strong> (<code>allowMidiInFoh</code> débrayable) et désactive les retours audio Slave→Master.</li>
+</ul>
+<h3 id="72-unicast-vs-multicast-profils-de-latence">7.2 Unicast vs Multicast &amp; Profils de latence</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Paramètre</th>
+<th><strong>Unicast</strong> <em>(défaut)</em></th>
+<th><strong>Multicast</strong> <em>(Live Stage LAN uniquement)</em></th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Switch requis</strong></td>
+<td>Tout switch Gigabit standard (100 % Plug &amp; Play)</td>
+<td>Switch manageable avec <strong>IGMP Snooping + Querier</strong> (<code>239.255.x.y</code>, bloqué sur Wi-Fi / TV / Home)</td>
+</tr>
+<tr>
+<td><strong>Slaves audio max</strong></td>
+<td><strong>8 Slaves audio</strong> (16 Slaves horloge)</td>
+<td><strong>Illimité</strong></td>
+</tr>
+<tr>
+<td><strong>Canaux descendants</strong></td>
+<td><code>2 / 4 / 6 / 8</code> ch</td>
+<td><code>2 / 4 / 6 / 8 / 16 / 24 / 32</code> ch</td>
+</tr>
+<tr>
+<td><strong>Résolution audio</strong></td>
+<td><code>16-bit PCM</code> (défaut), <code>24-bit PCM</code>, <code>32-bit Float</code></td>
+<td><code>16-bit PCM</code>, <code>24-bit PCM</code>, <code>32-bit Float</code> (paquets de <code>64</code> samples)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Profils de latence :</strong></li>
+<ul>
+<li><strong><code>Live Stage (Low Latency ~4 ms - Playing)</code></strong> : buffer gigue ~<code>5,5 ms</code> (<code>128..2048</code> samples), buffer matériel Slave inchangé, <strong>Multicast autorisé</strong>.</li>
+<li><strong><code>TV / Video Sync (~45 ms, Buf 512 - No Multicast)</code></strong> : buffer gigue ~<code>50 ms</code>, force <code>Buf 512</code> côté Slave.</li>
+<li><strong><code>Home Audio / CPL (~350 ms, Buf 1024 - No Multicast)</code></strong> : réglable <strong><code>350..1000 ms</code></strong> (défaut <code>500 ms</code>), force <code>Buf 1024</code> côté Slave.</li>
+</ul>
+<li><strong>Compatibilité intelligente <code>SR Mismatch</code> :</strong> si un Slave tourne à une fréquence incompatible (ex. <code>44,1 kHz</code> bloqué face à un Master <code>88,2 kHz</code>), il apparaît en blanc avec pastille rouge <strong><code>[SR Mismatch X.Xk - Clock/MIDI Only]</code></strong>. Son audio est coupé (libérant un slot audio), mais <strong>l'horloge BPM et tout le MIDI restent transmis</strong>.</li>
+</ul>
+<h3 id="73-câblage-audio-réseau-descendant-net-inout-montant-return-inout">7.3 Câblage audio réseau descendant (<code>Net In/Out</code>) &amp; montant (<code>Return In/Out</code>)</h3>
+<ul>
+<li><strong>Flux descendant (<code>Master → Slaves</code>) :</strong> câblez vos bus vers <strong><code>Net Out 1..N</code></strong> sur le Master ; récupérez-les sur <strong><code>Net In 1..N</code></strong> sur chaque Slave (ex. stems Backing Track, Click, voix témoin). Les ports inutilisés sont étiquetés <code>(Slave Only)</code> / <code>(Master Only)</code> / <code>(Inactive)</code>.</li>
+<li><strong>Flux montant / retour Slave (<code>Slave → Master</code>, max 8 Slaves × 8 ch) :</strong> depuis la barre latérale droite du Master, réglez <code>Ret: OFF / 2 / 4 / 6 / 8 ch</code> par Slave.</li>
+<ul>
+<li>Chaque Slave reçoit une <strong>tranche fixe de 8 ports</strong> : <strong><code>Return Out 1..8</code></strong> côté Slave → <strong><code>[NomSlave] In 1..8</code></strong> côté Master.</li>
+<li>La tranche reste verrouillée même en cas de déconnexion <code>(Offline)</code> ou <code>Ret: OFF</code> <code>(Not used)</code> pour ne jamais décaler les câbles en concert.</li>
+<li>Utilisez <strong><code>Reset Band Slots</code></strong> (Master) pour purger les tranches inactives réservées, ou <strong><code>Reset Return Slots</code></strong> (Slave) pour libérer la réservation locale <code>Return Out 1..8</code>.</li>
+</ul>
+</ul>
+<hr/>
+<h2 id="chapitre-8-assignations-midi-protocole-fractal-sysex-famc-mfc-101-rjm-midi-message-blocks-raccourcis">Chapitre 8 — Assignations MIDI, Protocole Fractal SysEx (FAMC / MFC-101 / RJM), <code>MIDI Message Blocks</code> &amp; Raccourcis</h2>
+<figure class="diagram-card"><img src="assets/fractal_famc_wiring.svg" alt="Architecture Bidirectionnelle Fractal / FAMC &amp; Câble MIDI Y"/><figcaption>Architecture Bidirectionnelle Fractal / FAMC &amp; Câble MIDI Y</figcaption></figure>
+<h3 id="81-double-règle-dassignation-midi-canal-système-vs-canaux-libres">8.1 Double règle d'assignation MIDI (Canal Système vs Canaux Libres)</h3>
+<p>RigMatrix distingue clairement deux niveaux d'assignation :</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Niveau</th>
+<th>Mode <code>Standard MIDI</code> (<code>128 CC / 128 Sc</code>)</th>
+<th>Mode <code>Axe-Fx II Sync</code> (<code>FAMC / MFC-101 / RJM</code>)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>A. Bypass d'un Bloc (<code>BYP</code> / <code>X-Y</code>)</strong></td>
+<td><code>CC</code> sur le <strong>Canal Système Réservé</strong> (<code>systemChannel</code>, défaut <strong><code>Ch 1</code></strong>)</td>
+<td>Identifiant <strong><code>BLK</code></strong> ou <strong><code>BLK-X/Y</code></strong> (<code>File → Axe-Fx II (FAMC / MFC-101 / RJM) Block -&gt; CC Table...</code> — <em>note : 63 définitions de blocs Axe-Fx II implémentées dans la table actuelle, dont 22 avec CC X/Y par défaut ; 8 Scènes</em>)</td>
+</tr>
+<tr>
+<td><strong>B. Paramètres internes (<code>Cmd/Ctrl + M</code>)</strong></td>
+<td><code>CC</code> sur un <strong>Canal MIDI Libre (non réservé)</strong> (pédale d'expression, stomp, menus discrets, <code>Auto-Engage</code> avec <code>Off Delay</code> sur <code>[BYPASS / AUTO-ENGAGE]</code>)</td>
+<td>Liaison directe vers un <strong><code>BLK</code> Axe-Fx II</strong> (<code>Axe-Fx II Block Sync</code>)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>CCs Système réservés par défaut (Canal Système <code>Ch 1</code>) :</strong></li>
+<ul>
+<li><code>Tuner</code> : <strong><code>CC 15</code></strong> | <code>Save Scene</code> : <strong><code>CC 16</code></strong> | <code>Save Preset + Rig</code> : <strong><code>CC 17</code></strong> | <code>Revert All</code> : <strong><code>CC 18</code></strong> | <code>Scene Select</code> : <strong><code>CC 34</code></strong> | <code>Tap Tempo</code> : <strong><code>CC 36</code></strong>.</li>
+</ul>
+</ul>
+<h3 id="82-détection-dynamique-de-présence-par-câblage-blk-bypass-blk-paramètres">8.2 Détection dynamique de présence par câblage (<code>BLK</code> Bypass &amp; <code>BLK</code> Paramètres)</h3>
+<p>Avant d'envoyer la carte des blocs au pédalier via SysEx (<code>0x0E</code>), RigMatrix analyse les connexions réelles du graphe (<code>wiredNodeUIDs</code>) :</p>
+<ul>
+<li>Si un module est <strong>débranché (non câblé)</strong> sur le canevas dans une scène ou un preset, <strong>tous les <code>BLK</code> qui lui sont associés</strong> (son <code>BLK</code> de Bypass <strong>et</strong> les <code>BLK</code> liés à ses paramètres internes via <code>MIDI Modifiers</code>) sont <strong>automatiquement déclarés absents</strong> au pédalier FAMC / MFC-101.</li>
+</ul>
+<h3 id="83-ports-midi-réservés-fractal-câblage-dun-câble-midi-en-y">8.3 Ports MIDI réservés Fractal &amp; câblage d'un câble MIDI en Y</h3>
+<ul>
+<li>Menu <strong><code>Preferences → Axe-Fx II Dedicated MIDI Ports (FAMC / MFC-101 / RJM)...</code></strong> <em>(actif en mode <code>Axe-Fx II Sync</code>)</em>.</li>
+<li>Les ports sélectionnés sont <strong>isolés du <code>Soft-Thru</code></strong>, exclus des entrées <code>LOOPER6</code>, et affichés grisés avec <strong><code>[FAMC]</code></strong> dans <code>Audio / MIDI Setup</code>.</li>
+<li><strong>Câble MIDI en Y :</strong> côté interface USB-MIDI ordinateur, 2 fiches <strong>DIN 5 broches</strong> séparées (<code>MIDI OUT</code> TX sur broches 4/5 + <code>MIDI IN</code> RX sur broches 1/3) se rejoignent en une fiche DIN <strong>bidirectionnelle unique (5 ou 7 broches)</strong> côté pédalier FAMC Liquid Foot+ / MFC-101 / RJM.</li>
+</ul>
+<h3 id="84-mapping-pc-personnalisé-pcmap-suffixe-automatique-du-nom-de-scène">8.4 Mapping PC personnalisé (<code>PCMAP</code>) &amp; suffixe automatique du nom de scène</h3>
+<ul>
+<li>Dans <strong><code>File → Rig MIDI PC Mapping...</code></strong>, lorsque <code>Custom PC -&gt; Preset + Scene Mapping</code> (<code>useCustomPcMap</code>) est actif, le nom renvoyé au pédalier via SysEx <strong><code>0x0F</code></strong> est automatiquement composé de <strong><code>"NomDuPreset NomDeLaScene"</code></strong> (32 caractères ASCII, rafraîchi via notification <code>0x21 0x27</code> à chaque changement de scène).</li>
+</ul>
+<h3 id="85-accordeur-déporté-0x0d-synchronisation-bidirectionnelle">8.5 Accordeur déporté (<code>0x0D</code>) &amp; Synchronisation bidirectionnelle</h3>
+<ul>
+<li>En mode <code>Axe-Fx II Sync</code>, RigMatrix répond aux requêtes firmware (<code>0x08</code>), identité (<code>0x13</code>), table des blocs (<code>0x0E</code>), nom de preset (<code>0x0F</code>), numéro de preset (<code>0x14</code>), scènes <code>0..7</code> (<code>0x29</code>), heartbeat (<code>0x10</code>) et transmet les données d'accordeur en temps réel (<strong><code>0x0D</code></strong> : note + déviation fine).</li>
+</ul>
+<h3 id="86-midi-message-blocks-asservissement-link-to-block-famc">8.6 <code>MIDI Message Blocks</code> &amp; Asservissement (<code>Link to Block (FAMC)</code>)</h3>
+<ul>
+<li>Deux listes éditables avec boutons de test : <strong><code>ON Messages</code></strong> (envoyés à l'activation) et <strong><code>OFF Messages</code></strong> (envoyés au bypass).</li>
+<li><strong>9 types de messages supportés :</strong> <code>Program Change (PC)</code>, <code>Control Change (CC)</code>, <code>Note On</code>, <code>Note Off</code>, <code>Pitch Bend (0..16383)</code>, <code>Channel Pressure (Aftertouch)</code>, <code>Poly Key Pressure</code>, <code>Transport (0=Start, 1=Stop, 2=Cont)</code> et <code>SysEx (Hex Bytes)</code>.</li>
+<li><strong><code>Link to Block (FAMC)</code></strong> <em>(mode <code>Axe-Fx II Sync</code>)</em> : asservit le bloc MIDI à un module cible (local ou <code>[Global]</code>). Un badge orange <strong><code>→ Nom du Bloc</code></strong> s'affiche sur le canevas ; le <code>MIDI Message Block</code> n'est exposé au pédalier <strong>que lorsque le module cible est câblé</strong> dans la scène active.</li>
+</ul>
+<h3 id="87-tableau-complet-des-raccourcis-clavier">8.7 Tableau complet des raccourcis clavier</h3>
+<p><em>(Actifs partout dans RigMatrix, y compris lorsque le focus est sur la fenêtre d'un plugin VST3/AU tiers)</em></p>
+<div class="table-wrap"><table><thead><tr>
+<th>Raccourci</th>
+<th>Action</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>Cmd/Ctrl + N</code></strong></td>
+<td><code>New Rig</code> (nouveau concert)</td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + O</code></strong></td>
+<td><code>Open Rig...</code> (ouvrir un <code>.rigmatrix</code>)</td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + S</code></strong></td>
+<td><code>Save Rig</code> (sauvegarder)</td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + Shift + S</code></strong></td>
+<td><code>Save Rig As...</code> (enregistrer sous)</td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + Z</code></strong></td>
+<td><code>Undo</code> (30 niveaux sur le graphe)</td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + Shift + Z</code></strong></td>
+<td><code>Redo</code></td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + R</code></strong></td>
+<td><code>Rename Current Preset</code></td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + Shift + R</code></strong></td>
+<td><code>Rename Current Scene</code></td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + L</code></strong></td>
+<td>Basculer <strong><code>Live View</code></strong> (<code>SCENES</code> / <code>LOOPER</code>)</td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + F</code></strong></td>
+<td>Basculer <strong><code>Fullscreen</code></strong></td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + M</code></strong></td>
+<td><strong><code>MIDI Learn</code></strong> <em>(dans une fenêtre de module / plugin)</em></td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + Q</code></strong></td>
+<td><code>Quit</code> (avec vérification <em>Unsaved Changes</em>)</td>
+</tr>
+<tr>
+<td><strong><code>Cmd/Ctrl + Molette</code></strong></td>
+<td>Zoom du canevas (<code>40 % – 160 %</code>)</td>
+</tr>
+<tr>
+<td><strong><code>Échap</code> (<code>Esc</code>)</strong></td>
+<td>Quitter l'accordeur plein écran (restaure <code>SCENES</code>/<code>LOOPER</code>), ou quitter le plein écran, ou fermer un zoom <code>Pedalboard</code> / dialogue</td>
+</tr>
+</tbody></table></div>
+  </main>
+</div>
+</body>
+</html>

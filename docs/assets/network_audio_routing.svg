@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191d26"/>
+      <stop offset="100%" stop-color="#11141a"/>
+    </linearGradient>
+    <marker id="arrDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ea8de"/>
+    </marker>
+    <marker id="arrUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff9f1c"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="430" rx="14" fill="url(#bg5)" stroke="#2a3140" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#4ea8de" font-size="16" font-weight="700">STAGE NETWORK &amp; FOH SYNC — UDP AUDIO ROUTING (PORT 47788)</text>
+  <text x="28" y="54" fill="#8b95a5" font-size="12">SipHash-2-4 isolation (Band Name + Passphrase)  •  Unicast (≤ 8 Slaves) vs Multicast IGMP (≤ 32 ch, 16/24/32-bit)</text>
+
+  <!-- MASTER BOX -->
+  <rect x="30" y="82" width="290" height="250" rx="12" fill="#182230" stroke="#4ea8de" stroke-width="2"/>
+  <rect x="30" y="82" width="290" height="32" rx="12" fill="#1d3652"/>
+  <rect x="30" y="102" width="290" height="12" fill="#1d3652"/>
+  <text x="175" y="103" text-anchor="middle" fill="#4ea8de" font-size="13" font-weight="700">MASTER MACHINE (Priority 1..999)</text>
+
+  <!-- Master Net Out -->
+  <rect x="48" y="128" width="254" height="72" rx="7" fill="#132536" stroke="#4ea8de" stroke-width="1.2"/>
+  <text x="62" y="149" fill="#4ea8de" font-size="11.5" font-weight="700">Net Out 1..N (Downstream Bus)</text>
+  <text x="62" y="167" fill="#d0d7e2" font-size="10.5">Unicast: 2 / 4 / 6 / 8 ch</text>
+  <text x="62" y="183" fill="#a8b2c1" font-size="10">Multicast (239.255.x.y): up to 32 ch</text>
+  <circle cx="302" cy="164" r="6" fill="#4ea8de" stroke="#11141a" stroke-width="1.5"/>
+
+  <!-- Master Return In -->
+  <rect x="48" y="216" width="254" height="100" rx="7" fill="#2a2117" stroke="#ff9f1c" stroke-width="1.2"/>
+  <text x="62" y="236" fill="#ff9f1c" font-size="11.5" font-weight="700">Fixed 8-Port Return Slices (max 8)</text>
+  <text x="62" y="256" fill="#d0d7e2" font-size="10.5">[Guitar2] In 1..8  (Ret: 2/4/6/8 ch)</text>
+  <text x="62" y="273" fill="#9aa7b8" font-size="10">[Keys]    In 1..8  (Offline / Not used)</text>
+  <text x="62" y="290" fill="#7e8a9c" font-size="9.5">Locked slice survives reboot &amp; Wi-Fi drop</text>
+  <text x="62" y="306" fill="#ff9f1c" font-size="9.5">Button: "Reset Band Slots"</text>
+  <circle cx="302" cy="264" r="6" fill="#ff9f1c" stroke="#11141a" stroke-width="1.5"/>
+
+  <!-- CENTER: SWITCH / LAN -->
+  <rect x="382" y="114" width="216" height="186" rx="12" fill="#151922" stroke="#364155" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="490" y="140" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">GIGABIT LAN SWITCH</text>
+  <text x="490" y="158" text-anchor="middle" fill="#8b95a5" font-size="10">Magic: 'RGMX' • 64-spl frames</text>
+
+  <!-- Downstream label -->
+  <rect x="398" y="172" width="184" height="40" rx="6" fill="#14293d" stroke="#4ea8de"/>
+  <text x="490" y="190" text-anchor="middle" fill="#4ea8de" font-size="10.5" font-weight="700">AUDIO + BPM + MIDI →</text>
+  <text x="490" y="205" text-anchor="middle" fill="#b7c6d8" font-size="9.5">Live ~5.5 ms • TV ~50 ms • Home 350–1000 ms</text>
+
+  <!-- Upstream label -->
+  <rect x="398" y="230" width="184" height="40" rx="6" fill="#2e2315" stroke="#ff9f1c"/>
+  <text x="490" y="248" text-anchor="middle" fill="#ff9f1c" font-size="10.5" font-weight="700">← SLAVE AUDIO RETURN</text>
+  <text x="490" y="263" text-anchor="middle" fill="#d9c3a5" font-size="9.5">Fixed 8-port slice per Slave (≤ 8)</text>
+
+  <text x="490" y="290" text-anchor="middle" fill="#e04f3e" font-size="9.8" font-weight="700">SR Mismatch: Clock+MIDI kept!</text>
+
+  <!-- Arrows Master <-> Switch <-> Slave -->
+  <line x1="308" y1="164" x2="392" y2="188" stroke="#4ea8de" stroke-width="3" marker-end="url(#arrDown)"/>
+  <line x1="582" y1="188" x2="652" y2="164" stroke="#4ea8de" stroke-width="3" marker-end="url(#arrDown)"/>
+
+  <line x1="658" y1="264" x2="588" y2="250" stroke="#ff9f1c" stroke-width="3" marker-end="url(#arrUp)"/>
+  <line x1="398" y1="250" x2="310" y2="264" stroke="#ff9f1c" stroke-width="3" marker-end="url(#arrUp)"/>
+
+  <!-- SLAVE BOX -->
+  <rect x="660" y="82" width="290" height="250" rx="12" fill="#182724" stroke="#2ec4b6" stroke-width="2"/>
+  <rect x="660" y="82" width="290" height="32" rx="12" fill="#153835"/>
+  <rect x="660" y="102" width="290" height="12" fill="#153835"/>
+  <text x="805" y="103" text-anchor="middle" fill="#2ec4b6" font-size="13" font-weight="700">SLAVE MACHINE (e.g. "Guitar2")</text>
+
+  <!-- Slave Net In -->
+  <rect x="678" y="128" width="254" height="72" rx="7" fill="#122929" stroke="#2ec4b6" stroke-width="1.2"/>
+  <text x="692" y="149" fill="#2ec4b6" font-size="11.5" font-weight="700">Net In 1..N (From Master)</text>
+  <text x="692" y="167" fill="#d0d7e2" font-size="10.5">Backing Track stems, Click, cues…</text>
+  <text x="692" y="183" fill="#8b95a5" font-size="10">Net Out labeled "(Master Only)"</text>
+  <circle cx="660" cy="164" r="6" fill="#2ec4b6" stroke="#11141a" stroke-width="1.5"/>
+
+  <!-- Slave Return Out -->
+  <rect x="678" y="216" width="254" height="100" rx="7" fill="#2a2117" stroke="#ff9f1c" stroke-width="1.2"/>
+  <text x="692" y="236" fill="#ff9f1c" font-size="11.5" font-weight="700">Return Out 1..8 (To Master)</text>
+  <text x="692" y="256" fill="#d0d7e2" font-size="10.5">1..RetCh: "(To Master)" active audio</text>
+  <text x="692" y="273" fill="#9aa7b8" font-size="10">Unused ports: "(Not used)" / "(Offline)"</text>
+  <text x="692" y="290" fill="#7e8a9c" font-size="9.5">Configured from Master right sidebar</text>
+  <text x="692" y="306" fill="#ff9f1c" font-size="9.5">Button: "Reset Return Slots"</text>
+  <circle cx="660" cy="264" r="6" fill="#ff9f1c" stroke="#11141a" stroke-width="1.5"/>
+
+  <!-- Bottom info strip -->
+  <rect x="30" y="348" width="296" height="62" rx="8" fill="#1c212b" stroke="#2ec4b6" stroke-width="1.1"/>
+  <text x="44" y="370" fill="#2ec4b6" font-size="11.5" font-weight="700">Unicast (Plug &amp; Play)</text>
+  <text x="44" y="388" fill="#b8c2d0" font-size="10.2">Any standard Gigabit switch • max 8 audio</text>
+  <text x="44" y="401" fill="#8b95a5" font-size="9.8">Slaves (16 clock Slaves) • 2–8 ch</text>
+
+  <rect x="342" y="348" width="296" height="62" rx="8" fill="#1c212b" stroke="#9b5de5" stroke-width="1.1"/>
+  <text x="356" y="370" fill="#b78aff" font-size="11.5" font-weight="700">Multicast (Live Stage LAN Only)</text>
+  <text x="356" y="388" fill="#b8c2d0" font-size="10.2">Managed switch w/ IGMP Snooping + Querier</text>
+  <text x="356" y="401" fill="#8b95a5" font-size="9.8">Unlimited Slaves • 16 / 24 / 32-bit • up to 32 ch</text>
+
+  <rect x="654" y="348" width="296" height="62" rx="8" fill="#1c212b" stroke="#e9c46a" stroke-width="1.1"/>
+  <text x="668" y="370" fill="#e9c46a" font-size="11.5" font-weight="700">FOH Multi-Band Mode (Régie)</text>
+  <text x="668" y="388" fill="#b8c2d0" font-size="10.2">Strict Slave across &gt;1 Band • Context picker</text>
+  <text x="668" y="401" fill="#8b95a5" font-size="9.8">Blocks MIDI by default &amp; disables Return grants</text>
+</svg>

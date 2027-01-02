@@ -1,0 +1,158 @@
+name: Release Build (macOS & Windows)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  JUCE_VERSION: "9.0.4"
+
+jobs:
+  build-macos:
+    name: macOS Universal (arm64 + x86_64)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout RigMatrix
+        uses: actions/checkout@v4
+
+      - name: Checkout JUCE ${{ env.JUCE_VERSION }}
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: ${{ env.JUCE_VERSION }}
+          path: deps/JUCE
+
+      - name: Configure CMake (macOS Universal)
+        run: >
+          cmake -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DJUCE_DIR="${{ github.workspace }}/deps/JUCE"
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          -DCMAKE_OSX_DEPLOYMENT_TARGET="12.0"
+
+      - name: Build RigMatrix (Release)
+        run: cmake --build build --config Release --target RigMatrix --parallel
+
+      - name: Ad-hoc Sign and Package DMG
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME:-dev}"
+          APP_PATH="build/RigMatrix_artefacts/Release/RigMatrix.app"
+          if [ ! -d "$APP_PATH" ]; then
+            APP_PATH="$(find build -maxdepth 5 -name 'RigMatrix.app' -type d | head -n 1)"
+          fi
+          echo "Found app bundle at: $APP_PATH"
+          codesign --force --deep --sign - "$APP_PATH"
+
+          STAGE_DIR="dist/dmg_stage"
+          mkdir -p "$STAGE_DIR"
+          cp -R "$APP_PATH" "$STAGE_DIR/"
+          ln -s /Applications "$STAGE_DIR/Applications"
+
+          mkdir -p dist
+          DMG_NAME="RigMatrix-${VERSION}-macOS-Universal.dmg"
+          hdiutil create -volname "RigMatrix" -srcfolder "$STAGE_DIR" -ov -format UDZO "dist/${DMG_NAME}"
+          rm -rf "$STAGE_DIR"
+          echo "Created dist/${DMG_NAME}"
+
+      - name: Upload macOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rigmatrix-macos
+          path: dist/*.dmg
+          if-no-files-found: error
+
+  build-windows:
+    name: Windows x64 (ASIO + WASAPI + VST3)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout RigMatrix
+        uses: actions/checkout@v4
+
+      - name: Checkout JUCE ${{ env.JUCE_VERSION }}
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: ${{ env.JUCE_VERSION }}
+          path: deps/JUCE
+
+      - name: Configure CMake (Windows x64 + ASIO)
+        run: >
+          cmake -B build
+          -A x64
+          -DJUCE_DIR="${{ github.workspace }}/deps/JUCE"
+          -DRIGMATRIX_ENABLE_ASIO=ON
+
+      - name: Build RigMatrix (Release)
+        run: cmake --build build --config Release --target RigMatrix --parallel
+
+      - name: Package Portable ZIP
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME } else { "dev" }
+          $exe = Get-ChildItem -Path build -Recurse -Filter "RigMatrix.exe" | Select-Object -First 1
+          if (-not $exe) { throw "RigMatrix.exe not found in build directory!" }
+          Write-Host "Found executable at: $($exe.FullName)"
+
+          $stageDir = "dist\RigMatrix-$version-Windows-x64"
+          New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
+          Copy-Item $exe.FullName -Destination $stageDir
+          Copy-Item LICENSE, README.md -Destination $stageDir
+          Get-ChildItem -Path . -Filter "changelog*.md" | Copy-Item -Destination $stageDir
+
+          $zipPath = "dist\RigMatrix-$version-Windows-x64.zip"
+          Compress-Archive -Path "$stageDir\*" -DestinationPath $zipPath -Force
+          Remove-Item -Recurse -Force $stageDir
+          Write-Host "Created $zipPath"
+
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rigmatrix-windows
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RigMatrix (for changelog)
+        uses: actions/checkout@v4
+
+      - name: Download Built Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Select Release Notes
+        id: notes
+        shell: bash
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          if [ -f "changelog${VER}.md" ]; then
+            echo "body_path=changelog${VER}.md" >> "$GITHUB_OUTPUT"
+          else
+            FALLBACK="$(ls -1 changelog*.md 2>/dev/null | sort -V | tail -n 1 || true)"
+            if [ -n "$FALLBACK" ]; then
+              echo "body_path=${FALLBACK}" >> "$GITHUB_OUTPUT"
+            else
+              echo "body_path=" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          body_path: ${{ steps.notes.outputs.body_path }}
+          generate_release_notes: ${{ steps.notes.outputs.body_path == '' }}
+          draft: false
+          prerelease: false

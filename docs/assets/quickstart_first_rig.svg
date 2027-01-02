@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ec4b6"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff9f1c"/>
+    </marker>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191d26"/>
+      <stop offset="100%" stop-color="#11141a"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="340" rx="14" fill="url(#bgGrad)" stroke="#2a3140" stroke-width="1.5"/>
+  <!-- Title -->
+  <text x="28" y="34" fill="#4ea8de" font-size="16" font-weight="700">QUICK START — FIRST RIG, FIRST SOUND IN 3 MINUTES</text>
+  <text x="28" y="54" fill="#8b95a5" font-size="12">Audio I/O → VST3/AU Amp → IR Cabinet → Audio Out  |  Two Scenes + Concert Save (.rigmatrix)</text>
+
+  <!-- Step badges -->
+  <g font-size="11" font-weight="700">
+    <rect x="28" y="72" width="160" height="22" rx="11" fill="#1f2933" stroke="#2ec4b6"/>
+    <text x="108" y="87" text-anchor="middle" fill="#2ec4b6">1. Audio Setup (64–128 spl)</text>
+    <rect x="200" y="72" width="142" height="22" rx="11" fill="#1f2933" stroke="#4ea8de"/>
+    <text x="271" y="87" text-anchor="middle" fill="#4ea8de">2. Scan VST3 / AU</text>
+    <rect x="354" y="72" width="190" height="22" rx="11" fill="#1f2933" stroke="#ff9f1c"/>
+    <text x="449" y="87" text-anchor="middle" fill="#ff9f1c">3. Drag &amp; Wire on Canvas</text>
+    <rect x="556" y="72" width="212" height="22" rx="11" fill="#1f2933" stroke="#2ec46a"/>
+    <text x="662" y="87" text-anchor="middle" fill="#2ec46a">4. Save Scene * → Cmd/Ctrl+S</text>
+  </g>
+
+  <!-- Canvas area -->
+  <rect x="28" y="108" width="924" height="128" rx="10" fill="#12151c" stroke="#252c3a" stroke-dasharray="4 4"/>
+
+  <!-- Audio Input Block -->
+  <g filter="url(#shadow)">
+    <rect x="56" y="132" width="144" height="80" rx="8" fill="#1d222c" stroke="#2ec4b6" stroke-width="1.6"/>
+    <rect x="56" y="132" width="144" height="24" rx="8" fill="#163535"/>
+    <rect x="56" y="148" width="144" height="8" fill="#163535"/>
+    <text x="128" y="148" text-anchor="middle" fill="#2ec4b6" font-size="11.5" font-weight="700">AUDIO INPUT</text>
+    <text x="72" y="177" fill="#d0d7e2" font-size="11">In 1 (Guitar)</text>
+    <text x="72" y="196" fill="#6f7a8b" font-size="10">In 2 (Stereo)</text>
+    <circle cx="200" cy="173" r="6" fill="#ff9f1c" stroke="#11141a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Amp Block -->
+  <g filter="url(#shadow)">
+    <rect x="272" y="128" width="174" height="88" rx="8" fill="#1d222c" stroke="#4ea8de" stroke-width="1.6"/>
+    <rect x="272" y="128" width="174" height="24" rx="8" fill="#1a2d42"/>
+    <rect x="272" y="144" width="174" height="8" fill="#1a2d42"/>
+    <text x="359" y="144" text-anchor="middle" fill="#4ea8de" font-size="11.5" font-weight="700">AMP (VST3 / AU)</text>
+    <text x="359" y="173" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">Preamp + Power Amp</text>
+    <text x="359" y="192" text-anchor="middle" fill="#8b95a5" font-size="10">Sc 1: Clean  |  Sc 2: Lead</text>
+    <circle cx="272" cy="173" r="6" fill="#2ec4b6" stroke="#11141a" stroke-width="1.5"/>
+    <circle cx="446" cy="173" r="6" fill="#ff9f1c" stroke="#11141a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Cab IR Block -->
+  <g filter="url(#shadow)">
+    <rect x="518" y="128" width="166" height="88" rx="8" fill="#1d222c" stroke="#9b5de5" stroke-width="1.6"/>
+    <rect x="518" y="128" width="166" height="24" rx="8" fill="#2a1f3d"/>
+    <rect x="518" y="144" width="166" height="8" fill="#2a1f3d"/>
+    <text x="601" y="144" text-anchor="middle" fill="#b78aff" font-size="11.5" font-weight="700">CABINET / IR</text>
+    <text x="601" y="173" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">Speaker Impulse (IR)</text>
+    <text x="601" y="192" text-anchor="middle" fill="#8b95a5" font-size="10">Stereo Out L / R</text>
+    <circle cx="518" cy="173" r="6" fill="#2ec4b6" stroke="#11141a" stroke-width="1.5"/>
+    <circle cx="684" cy="166" r="6" fill="#ff9f1c" stroke="#11141a" stroke-width="1.5"/>
+    <circle cx="684" cy="186" r="6" fill="#ff9f1c" stroke="#11141a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Audio Output Block -->
+  <g filter="url(#shadow)">
+    <rect x="756" y="132" width="168" height="80" rx="8" fill="#1d222c" stroke="#ff9f1c" stroke-width="1.6"/>
+    <rect x="756" y="132" width="168" height="24" rx="8" fill="#3a2914"/>
+    <rect x="756" y="148" width="168" height="8" fill="#3a2914"/>
+    <text x="840" y="148" text-anchor="middle" fill="#ff9f1c" font-size="11.5" font-weight="700">AUDIO OUTPUT</text>
+    <text x="772" y="170" fill="#d0d7e2" font-size="11">Out 1 (L)</text>
+    <text x="772" y="190" fill="#d0d7e2" font-size="11">Out 2 (R)</text>
+    <rect x="866" y="164" width="44" height="24" rx="5" fill="#2a3140" stroke="#4ea8de"/>
+    <text x="888" y="180" text-anchor="middle" fill="#4ea8de" font-size="10.5" font-weight="700">EQ</text>
+    <circle cx="756" cy="166" r="6" fill="#2ec4b6" stroke="#11141a" stroke-width="1.5"/>
+    <circle cx="756" cy="186" r="6" fill="#2ec4b6" stroke="#11141a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Cables -->
+  <path d="M 206 173 C 236 173, 236 173, 265 173" fill="none" stroke="#ff9f1c" stroke-width="3" marker-end="url(#arrOrange)"/>
+  <path d="M 452 173 C 482 173, 482 173, 511 173" fill="none" stroke="#ff9f1c" stroke-width="3" marker-end="url(#arrOrange)"/>
+  <path d="M 690 166 C 720 166, 720 166, 749 166" fill="none" stroke="#2ec4b6" stroke-width="2.6" marker-end="url(#arrTeal)"/>
+  <path d="M 690 186 C 720 186, 720 186, 749 186" fill="none" stroke="#2ec4b6" stroke-width="2.6" marker-end="url(#arrTeal)"/>
+
+  <!-- Bottom Scenes bar -->
+  <rect x="28" y="250" width="286" height="68" rx="8" fill="#1b222c" stroke="#2ec4b6" stroke-width="1.2"/>
+  <text x="44" y="272" fill="#2ec4b6" font-size="12" font-weight="700">SCENE 1 — Clean</text>
+  <text x="44" y="290" fill="#c5cdd8" font-size="11">Amp Clean Channel • Low Gain • Active</text>
+  <text x="44" y="307" fill="#7f8b9c" font-size="10">Click "Save Scene *" (orange) to commit</text>
+
+  <rect x="334" y="250" width="302" height="68" rx="8" fill="#1b222c" stroke="#ff9f1c" stroke-width="1.2"/>
+  <text x="350" y="272" fill="#ff9f1c" font-size="12" font-weight="700">SCENE 2 — Solo / Lead</text>
+  <text x="350" y="290" fill="#c5cdd8" font-size="11">Amp Lead Channel + Boost / Delay ON</text>
+  <text x="350" y="307" fill="#7f8b9c" font-size="10">Switch scenes instantly — zero audio dropout</text>
+
+  <rect x="656" y="250" width="296" height="68" rx="8" fill="#182722" stroke="#2ec46a" stroke-width="1.2"/>
+  <text x="672" y="272" fill="#2ec46a" font-size="12" font-weight="700">SAVE RIG (.rigmatrix)</text>
+  <text x="672" y="290" fill="#c5cdd8" font-size="11">Cmd/Ctrl + S saves 128×128, MIDI, View</text>
+  <text x="672" y="307" fill="#7f8b9c" font-size="10">Canvas → Start on Last Preset / Scene</text>
+
+  <!-- Port legend -->
+  <circle cx="806" cy="83" r="5" fill="#2ec4b6"/><text x="816" y="87" fill="#a8b2c1" font-size="10.5">In</text>
+  <circle cx="844" cy="83" r="5" fill="#ff9f1c"/><text x="854" y="87" fill="#a8b2c1" font-size="10.5">Out</text>
+  <circle cx="888" cy="83" r="5" fill="#e9c46a"/><text x="898" y="87" fill="#a8b2c1" font-size="10.5">SC Key</text>
+</svg>

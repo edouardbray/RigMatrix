@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191d26"/>
+      <stop offset="100%" stop-color="#11141a"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="510" rx="14" fill="url(#bg2)" stroke="#2a3140" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#4ea8de" font-size="16" font-weight="700">ARCHITECTURE: RIG → PRESET → SCENE, GLOBAL BLOCKS &amp; RADIO GROUPS</text>
+  <text x="28" y="54" fill="#8b95a5" font-size="12">GLB (hard mute) vs S/O (Spillover &amp; CPU sleep &lt; -90 dBFS)  |  Scope: Rig Global Groups vs Preset Groups</text>
+
+  <!-- LEVEL 1: RIG -->
+  <rect x="28" y="72" width="924" height="122" rx="10" fill="#171e2b" stroke="#4ea8de" stroke-width="1.8"/>
+  <rect x="42" y="82" width="232" height="22" rx="5" fill="#1d3550"/>
+  <text x="52" y="97" fill="#4ea8de" font-size="11.5" font-weight="700">LEVEL 1 — RIG (.rigmatrix Concert)</text>
+  <text x="286" y="97" fill="#a9b5c6" font-size="11">128 Presets (000..127)  •  Shared &lt;RIG_GLOBAL&gt; pool  •  Global Output EQ (9-band + hardware profiles)</text>
+
+  <rect x="42" y="114" width="286" height="68" rx="7" fill="#14292b" stroke="#2ec4b6" stroke-width="1.4"/>
+  <text x="56" y="134" fill="#2ec4b6" font-size="11.5" font-weight="700">S/O — Spillover Block (Global)</text>
+  <text x="56" y="152" fill="#d0d7e2" font-size="10.5">Shared across all 128 Presets (1 instance in RAM)</text>
+  <text x="56" y="168" fill="#8b95a5" font-size="10">Delay/Reverb tails ring out; CPU sleeps &lt; -90 dBFS</text>
+
+  <rect x="344" y="114" width="286" height="68" rx="7" fill="#182334" stroke="#4ea8de" stroke-width="1.4"/>
+  <text x="358" y="134" fill="#4ea8de" font-size="11.5" font-weight="700">GLB — Global Only Block</text>
+  <text x="358" y="152" fill="#d0d7e2" font-size="10.5">Shared across all 128 Presets (e.g. Click, Backing)</text>
+  <text x="358" y="168" fill="#8b95a5" font-size="10">Cuts immediately on bypass (no tail spillover)</text>
+
+  <rect x="646" y="114" width="292" height="68" rx="7" fill="#261f33" stroke="#9b5de5" stroke-width="1.4"/>
+  <text x="660" y="134" fill="#b78aff" font-size="11.5" font-weight="700">Rig Global Groups (Concert Scope)</text>
+  <text x="660" y="152" fill="#d0d7e2" font-size="10.5">Radio mutual exclusion across global S/O IDs</text>
+  <text x="660" y="168" fill="#8b95a5" font-size="10">Active in every preset &amp; scene of the Rig</text>
+
+  <!-- Arrow L1 -> L2 -->
+  <line x1="250" y1="194" x2="250" y2="216" stroke="#4ea8de" stroke-width="2"/>
+  <polygon points="244,212 256,212 250,220" fill="#4ea8de"/>
+  <line x1="730" y1="194" x2="730" y2="216" stroke="#2ec4b6" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="724,212 736,212 730,220" fill="#2ec4b6"/>
+
+  <!-- LEVEL 2: PRESET -->
+  <rect x="28" y="220" width="452" height="122" rx="10" fill="#182026" stroke="#2ec4b6" stroke-width="1.6"/>
+  <rect x="42" y="230" width="214" height="22" rx="5" fill="#153233"/>
+  <text x="52" y="245" fill="#2ec4b6" font-size="11.5" font-weight="700">LEVEL 2 — PRESET (000..127)</text>
+  <text x="42" y="272" fill="#d0d7e2" font-size="11">• Pre-warmed pool of local VST3/AU &amp; built-in modules</text>
+  <text x="42" y="291" fill="#d0d7e2" font-size="11">• Preset Groups (combine local + global S/O blocks)</text>
+  <text x="42" y="310" fill="#d0d7e2" font-size="11">• MIDI Modifiers, Pedalboard cards &amp; 128 Scenes</text>
+  <text x="42" y="328" fill="#8b95a5" font-size="10">Undo/Redo: 30 levels per preset (cleared on preset switch)</text>
+
+  <!-- LEVEL 3: SCENE -->
+  <rect x="500" y="220" width="452" height="122" rx="10" fill="#221e18" stroke="#ff9f1c" stroke-width="1.6"/>
+  <rect x="514" y="230" width="204" height="22" rx="5" fill="#3a2914"/>
+  <text x="524" y="245" fill="#ff9f1c" font-size="11.5" font-weight="700">LEVEL 3 — SCENE (1..128)</text>
+  <text x="514" y="272" fill="#d0d7e2" font-size="11">• Independent nodal wiring (per-scene topology)</text>
+  <text x="514" y="291" fill="#d0d7e2" font-size="11">• Bypass / Active state of local &amp; global blocks</text>
+  <text x="514" y="310" fill="#d0d7e2" font-size="11">• Input / Output gains, initial scene BPM (40..300)</text>
+  <text x="514" y="328" fill="#8b95a5" font-size="10">Local plugin snapshots • Scene Revert ON (live) / OFF (rehearsal)</text>
+
+  <!-- Arrow L2 -> L3 -->
+  <line x1="480" y1="281" x2="496" y2="281" stroke="#ff9f1c" stroke-width="2"/>
+  <polygon points="492,275 492,287 500,281" fill="#ff9f1c"/>
+
+  <!-- CONCRETE EXAMPLE: 3-MODULE RADIO GROUP -->
+  <rect x="28" y="362" width="924" height="126" rx="10" fill="#141820" stroke="#2f3747" stroke-width="1.4"/>
+  <text x="44" y="385" fill="#e9c46a" font-size="12.5" font-weight="700">CONCRETE EXAMPLE — 3 DELAYS WITH OVERLAPPING RADIO GROUPS (PRESET "004 Lead")</text>
+
+  <!-- Rig Group bracket -->
+  <rect x="44" y="398" width="546" height="74" rx="8" fill="#1e1a2c" stroke="#9b5de5" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="56" y="414" fill="#b78aff" font-size="10" font-weight="700">RIG GLOBAL GROUP: "Main Delays" (all 128 presets)</text>
+
+  <!-- Preset Group bracket -->
+  <rect x="314" y="406" width="596" height="58" rx="8" fill="none" stroke="#ff9f1c" stroke-width="1.5"/>
+  <rect x="650" y="396" width="248" height="18" rx="4" fill="#3a2914"/>
+  <text x="774" y="409" text-anchor="middle" fill="#ff9f1c" font-size="10" font-weight="700">PRESET GROUP (004 Lead only)</text>
+
+  <!-- 3 Modules -->
+  <rect x="58" y="422" width="236" height="38" rx="6" fill="#153233" stroke="#2ec4b6" stroke-width="1.4"/>
+  <text x="176" y="445" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">Delay 1 [S/O #1] — Digital (BYP)</text>
+
+  <rect x="330" y="422" width="244" height="38" rx="6" fill="#153233" stroke="#2ec4b6" stroke-width="1.8"/>
+  <text x="452" y="445" text-anchor="middle" fill="#2ec4b6" font-size="11.5" font-weight="700">Delay 2 [S/O #2] — Tape (ON)</text>
+
+  <rect x="614" y="422" width="278" height="38" rx="6" fill="#232833" stroke="#ff9f1c" stroke-width="1.4"/>
+  <text x="753" y="445" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">Delay 3 [LOCAL] — Shimmer (BYP)</text>
+
+  <text x="58" y="499" fill="#8b95a5" font-size="10.5">→ Engaging Delay 3 in Preset 004 automatically bypasses Delay 2 (via Preset Group) while Delay 1 &amp; 2 stay mutually exclusive everywhere else (via Rig Group).</text>
+</svg>

@@ -1,218 +1,174 @@
-# 🎸 RigMatrix — Live Stage & Studio Modular Audio/MIDI Host
+<div align="center">
 
-**RigMatrix** is a cross-platform (macOS & Windows), ultra-low-latency modular VST3 / AudioUnit host, live performance rig manager, and real-time networked audio/MIDI engine built specifically for guitarists, multi-instrumentalists, and FOH engineers.
+<img src="Source/RigMatrixIcon.svg" alt="RigMatrix Icon" width="112" />
 
----
+# RigMatrix
 
-## ✨ Key Highlights
+**Real-time nodal VST3 / AU live performance host built for stage reliability**
 
-- **128 Presets × 128 Scenes Architecture:** Instant, clickless switching with startup plugin pre-warming (zero hot-loading on stage).
-- **Dynamic Per-Scene Wiring:** Each Scene stores module states, bypasses, parameters, I/O gains, initial BPM, **and** exact cable routing.
-- **One-Click Universal Spillover (`S/O`) & Global (`GLB`) Blocks:** Share reverbs, delays, compressors, or backing tracks across your entire Rig with automatic CPU sleep below `-90 dBFS`.
-- **Low-Latency Mode (`PDC Off`) & Multi-CPU Parallel Engine:** Bypass global Plugin Delay Compensation during live performance so high-latency pitch shifters or lookahead limiters on parallel paths add **0 samples** of delay to your direct guitar signal.
-- **`RGMX-NET v2.0` Built-in Stage Network:** Plug-and-play Unicast (up to 8 audio Slaves) and wired IGMP Multicast (unlimited Slaves, up to **32 channels**, `16-bit PCM` / `24-bit PCM` / `32-bit Float`), Master-controlled bidirectional Slave audio returns (`Slave -> Master`), anti-shift 8-port slice reservation, and smart sample-rate mismatch handling.
-- **Deep Pedalboard & Hardware Integration:** Native bidirectional **Axe-Fx II / FAMC / MFC-101 / RJM** emulation (82 blocks with X/Y, 8 Scenes, preset names, remote tuner) alongside Standard MIDI (128 CC / 128 Scenes, custom PC mapping, Auto-Engage expression modifiers).
-- **Three Integrated Views:** `GRAPH` (node canvas), `PEDALBOARD` (visual cards with HD plugin snapshots), and `LIVE VIEW` (high-visibility stage display + galvanometer chromatic tuner).
+[![Version](https://img.shields.io/badge/version-2.4.2-2ec4b6.svg)](changelog2.4.2.md)
+[![Framework](https://img.shields.io/badge/C%2B%2B%20%2F%20JUCE-9.0.4-4ea8de.svg)](https://juce.com)
+[![License](https://img.shields.io/badge/license-GPLv3-ff9f1c.svg)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows-8b949e.svg)](#building-from-source)
 
----
+[English Manual (HTML)](docs/MANUAL_EN.html) · [English Manual (MD)](docs/MANUAL_EN.md) · [Manuel Français (HTML)](docs/MANUAL_FR.html) · [Manuel Français (MD)](docs/MANUAL_FR.md) · [Changelog](changelog2.4.2.md) · [Architecture Invariants](ARCHITECTURE_INVARIANTS.md)
 
-## 📖 Table of Contents
-
-1. [Concert Architecture & File Management (`.rigmatrix`)](#1-concert-architecture--file-management-rigmatrix)
-2. [Audio Setup, Low-Latency Mode (`PDC Off`) & Plugin Scanning](#2-audio-setup-low-latency-mode-pdc-off--plugin-scanning)
-3. [Node Canvas Workspace (`GRAPH`) & Ergonomics](#3-node-canvas-workspace-graph--ergonomics)
-4. [Built-in DSP & Utility Modules](#4-built-in-dsp--utility-modules)
-5. [Spillover (`S/O`), Global (`GLB`) & Radio Groups](#5-spillover-so-global-glb--radio-groups)
-6. [Global Click & Synchronized Backing Tracks](#6-global-click--synchronized-backing-tracks)
-7. [Stage Network (`RGMX-NET v2.0`), 32-Ch Multicast & Slave Audio Return](#7-stage-network-rgmx-net-v20-32-ch-multicast--slave-audio-return)
-8. [MIDI Control, FAMC (Axe-Fx II), Pedalboard & Live View](#8-midi-control-famc-axe-fx-ii-pedalboard--live-view)
-9. [Universal Keyboard Shortcuts](#9-universal-keyboard-shortcuts)
+</div>
 
 ---
 
-## 1. Concert Architecture & File Management (`.rigmatrix`)
+RigMatrix is a free, open-source, dark-themed nodal audio host designed specifically for live guitarists, keyboardists, and touring rigs. It runs **VST3** and **Audio Unit** (macOS) plugins inside a lock-free, multi-core parallel audio graph with instant preset switching, hardware-grade MIDI / Axe-Fx II foot controller integration, a synced 6-track A/B/C/D looper, an intelligent backing-track engine, and low-latency UDP stage networking.
 
-### 1.1 The `.rigmatrix` Concert File
-- **All-in-One Storage:** A `.rigmatrix` file saves your entire concert—128 Presets, 128 Scenes per preset, full VST3/AU binary states, global `S/O` and `GLB` blocks, Backing Track playlists, custom MIDI mappings, and network return slot reservations.
-- **Direct OS Launch:** Double-click any `.rigmatrix` file in macOS Finder or Windows Explorer to launch RigMatrix and load the concert immediately.
-- **Startup Pre-Warming:** When opening a Rig, RigMatrix instantiates and prepares all configured plugins in advance with a progress bar, ensuring instantaneous, clickless preset changes during live shows.
-
-### 1.2 Setlist Manager (`File -> Organize Presets`)
-- **Drag & Drop Reordering:** Drag rows to reorder presets in your setlist while preserving internal routing and global links.
-- **Copy / Paste:** Duplicates a complete preset into another slot while automatically generating fresh unique node UIDs.
-- **Swap & Clear:** Swap two presets or reset a slot to empty (with confirmation).
-
-### 1.3 Scene Recall, `Save Scene *` & Undo/Redo
-- **`Scene Revert: ON` (Live Stage):** Always reloads the saved scene snapshot whenever you return to a scene.
-- **`Scene Revert: OFF` (Rehearsal / Soundcheck):** Keeps live parameter and wiring adjustments in memory while navigating between scenes.
-- **`Save Scene *`:** Turns orange whenever a parameter, bypass state, or cable changes. Click it to commit the scene in memory, then press `Cmd/Ctrl + S` to save the `.rigmatrix` file to disk.
-- **`Undo / Redo` (`Cmd/Ctrl + Z` / `Shift + Cmd/Ctrl + Z`):** 30 undo levels on the graph (automatically cleared when switching presets).
+> [!NOTE]
+> **Documentation available inside the app:** RigMatrix embeds the complete illustrated French and English manuals directly in the binary via `WebBrowserComponent` (with automatic external-browser fallback).
 
 ---
 
-## 2. Audio Setup, Low-Latency Mode (`PDC Off`) & Plugin Scanning
+## Key Highlights
 
-### 2.1 Audio & MIDI Hardware (`Preferences -> Audio / MIDI Setup`)
-- **Interface & Buffer:** Select your audio interface, sample rate (`44.1` to `96 kHz`), and buffer size (`64` or `128 samples` recommended for live playing).
-- **Active I/O Mask:** Enable only the physical inputs and outputs you actually use to keep `Audio Input` and `Audio Output` blocks clean.
-
-### 2.2 Real-Time Engine Options (`Preferences` Menu)
-- **`Multi-CPU Parallel Engine`:** Distributes parallel graph branches across high-priority real-time CPU cores (`P-Cores` on Apple Silicon).
-- **`Low-Latency Mode (PDC Off)`:**
-  - **Checked by default (Live Mode):** Disables global Plugin Delay Compensation (`PDC`) so a high-latency pitch shifter or lookahead limiter on a parallel branch adds **0 samples** of delay to your direct guitar signal.
-  - **Unchecked (Studio / Phase-Lock Mode):** Measures `getLatencySamples()` across all plugins and inserts sample-accurate delay compensation lines so all parallel paths arrive phase-aligned at `Audio Output`.
-
-### 2.3 Crash-Isolated Plugin Scanner (`Scan VST3/AU`)
-- **Formats:** Supports **VST3** (macOS & Windows) and **AudioUnit (AU)** (macOS). Both formats are explicitly labeled.
-- **Worker Process Isolation:** Scanning runs in a separate child process; faulty or unauthorized plugins are automatically blacklisted without crashing RigMatrix.
-- **Custom Folders (`Paths...`):** Add custom plugin directories alongside system default paths.
----
-
-## 3. Node Canvas Workspace (`GRAPH`) & Ergonomics
-
-### 3.1 Block Anatomy & Wiring
-- **Adding Modules:** Right-click anywhere on the canvas or drag and drop one or multiple items from the `Scan VST3/AU` browser.
-- **Ports:**
-  - **Orange ports (right edge):** Audio Outputs.
-  - **Teal ports (left edge):** Audio Inputs.
-  - **Yellow port (bottom edge of Noise Gate):** External Sidechain Input (`Key`).
-- **Cable Operations:**
-  - **Connect:** Drag from an orange output port to a teal input port (supports parallel splits and automatic summing).
-  - **Repatch:** Grab either endpoint ring on an existing cable and drag it to a different port without deleting the cable.
-  - **Disconnect:** Click the red `×` badge at the center of any cable.
-- **Selection & Zoom:** Drag empty space to lasso-select and move multiple blocks together. `Cmd/Ctrl + Mouse Wheel` zooms from `40%` to `160%`.
-
-### 3.2 Canvas Display & Productivity Helpers (`Canvas` Menu)
-- **`Presets / Scenes Sidebar`:** Left tree view of all 128 Presets and active Scenes with drag-and-drop reordering.
-- **`Telemetry & Network Sidebar`:** Right panel showing total CPU load, per-core physical CPU meters (`P-Cores` vs `E-Cores`), RAM usage, and live `TX / RX` network telemetry.
-- **`Hide Unwired Audio Modules` & `Hide MIDI Modules`:** Declutter the canvas by hiding unwired audio blocks or MIDI blocks.
-- **`Auto-Fit I/O Block Width`:** Dynamically expands `Audio Input` and `Audio Output` blocks to display long hardware channel or network Slave names without truncation.
-- **`Global Output EQ` (`EQ` button on `Audio Output`):** Master 9-band parametric EQ at the very end of the signal chain with saved hardware profiles (*FRFR*, *Wedge*, *Studio*) independent of presets.
-- **Cross-Window Cloning:** Drag the overlapping-squares icon in the top bar of any module window onto another window of the same type to clone all DSP settings, block color, and MIDI bindings.
+- **128 Presets × 128 Scenes (`.rigmatrix`):** All plugins referenced by a concert are pre-warmed at startup so switching presets on stage avoids disk reloads and dropouts. Retired third-party plugins are pooled (`ownerPreset = -999`) for safe recycling rather than hot-unloading during a show.
+- **Global Blocks (`S/O` & `GLB`):** Share heavy plugins (e.g., reverbs, delays, amp sims, loopers) across the entire Rig. Global states are stored **once** in `<RIG_GLOBAL>` to keep `.rigmatrix` files compact. Spillover (`S/O`) blocks trail naturally and sleep below `-90 dBFS`.
+- **Lock-Free Parallel Engine (`ParallelWaveProcessor`):** Multi-core P-core-friendly worker pool (`RealtimeWorkerPool`) with strict zero-allocation, zero-blocking-lock `processBlock()`. Runs in **Low-Latency Mode** (`PDC Off` by default for live play), with optional dynamic PDC.
+- **3 Stage Views with Persistence:** Switch between **GRAPH**, **PEDALBOARD**, and **LIVE VIEW** (with `SCENES` / `LOOPER` tabs). The active view mode is persisted per `.rigmatrix`, and **Canvas → Start on Last Preset / Scene** patches only the header pointers cleanly on exit.
+- **21 Built-In Real-Time DSP & Utility Modules:** Mixers, feedback/ultrafeedback loops, sidechain noise gates, 9-band parametric EQ, A/B router, pan box, 1–32 ch matrix mixer, hardware FX loops, MIDI message blocks, global click, backing track player, and `LOOPER6`.
+- **Synchronized `LOOPER6` (6 Tracks × 4 Sections `A/B/C/D`):** Stereo Mix or 12-channel Multi-Out routing, `Mono In` duplication, `Auto Pocket` groove-preserving quantization, automatic `WSOLA` keep-pitch time-stretching on BPM changes, optional anti-scratch `Auto-Rec` (`Beat 1` / `+ Pickup`), soft-takeover exposed `Volume` / `Pan`, and `"LPR6" → "LPR9"` backward-compatible state.
+- **Smart `BackingTrack` Engine:** Seamless `Loop` mode (4 ms crossfade), sample-exact `A/B/C/D` section sync with `LOOPER6`, streaming **SuperFlux FFT + time-varying Ellis (2007) Dynamic Programming** automatic `.mid` tempo-map generation, exact TPQ `÷2`/`×2` scaling, permanent `Beat 1: [-1] [+1]` downbeat shifting, and exposed MIDI transport triggers (`Prev`, `Next`, `Play / Pause`, `Stop`).
+- **Stage Network & FOH Sync (`StageNetworkSync.h`):** Low-latency audio + BPM clock + MIDI over UDP. Supports plug-and-play **Unicast** (up to 8 Slaves) and **Multicast IGMP** (up to 32 ch, 16/24/32-bit float), `SipHash-2-4` band isolation, `Live Stage` / `TV` / `Home CPL` jitter profiles, fixed 8-port Slave→Master return slices, and multi-band FOH Slave mode.
+- **MIDI & Bidirectional Axe-Fx II / FAMC Sync:** Standard MIDI mode (128 CC / 128 scenes + `PCMAP`) plus hardware-calibrated Axe-Fx II SysEx sync (FAMC Liquid Foot+, MFC-101, RJM) with X/Y block states, scene names, remote tuner display, dedicated SysEx ports, and optional `Link to Block (FAMC)` wiring followers for `MIDI Message Blocks`.
 
 ---
 
-## 4. Built-in DSP & Utility Modules
+## Screenshots
 
-All built-in DSP modules are available in **Mono** and **Stereo** with 64-bit / SIMD processing and zero latency:
+### Graph View (Nodal Audio & MIDI Canvas)
+![RigMatrix Graph View](docs/screenshots/view_graph.png)
 
-| Module | Description & Practical Stage Use |
+### Pedalboard View
+![RigMatrix Pedalboard View](docs/screenshots/view_pedalboard.png)
+
+### Live View (8-Scene & 128-Scene Stage Layouts)
+![RigMatrix Live View (8 Scenes)](docs/screenshots/view_live_8.png)
+![RigMatrix Live View (128 Scenes)](docs/screenshots/view_live_128.png)
+
+---
+
+## Visual Architecture & Manuals
+
+### Quickstart Signal Flow
+![RigMatrix Quickstart First Rig](docs/assets/quickstart_first_rig.svg)
+
+### Concert Hierarchy (128 Presets × 128 Scenes + `<RIG_GLOBAL>`)
+![RigMatrix Architecture Hierarchy](docs/assets/arch_hierarchy.svg)
+
+### Unified Clock, Time Signatures & BPM Hierarchy
+![RigMatrix BPM Hierarchy](docs/assets/bpm_hierarchy.svg)
+
+### `LOOPER6` Studio (6 Tracks × 4 Sections + WSOLA + `Auto-Rec`)
+![RigMatrix LOOPER6 Studio](docs/assets/looper6_studio.svg)
+
+### Stage Network & FOH Audio Routing
+![RigMatrix Network Audio Routing](docs/assets/network_audio_routing.svg)
+
+### Axe-Fx II / FAMC Liquid Foot+ Wiring
+![RigMatrix Fractal FAMC Wiring](docs/assets/fractal_famc_wiring.svg)
+
+---
+
+## Built-In Modules (21)
+
+| Category | Modules |
 | :--- | :--- |
-| **Parallel Mixer** | Blends `In 1/2` (Main/Dry) and `In 3/4` (Parallel/Wet) via `Mix (0–100%)` and `Out Level (-12/+12 dB)`. Ideal for running `100% Wet` reverb/delay in parallel with an amp. |
-| **Feedback / UltraFeedback Loop** | `Snd / Ret` feedback loop. *UltraFeedback* goes up to `150%` with a built-in soft `Ceiling` limiter (`-12/+12 dB`) for infinite *Freeze* pads without clipping. |
-| **Noise Gate (Sidechain)** | `Threshold`, `Range`, `Attack/Hold/Release`, Sidechain `HPF/LPF`, `1.5 ms Lookahead`, and external yellow `Key` input (feed clean guitar into `Key` to gate a noisy high-gain amp cleanly). |
-| **9-Band Parametric EQ** | 9 bands (`Bell`, `Low/High Shelf`, `HPF`, `LPF`, `Notch`), double-click to toggle bands, mouse-wheel `Q` control, real-time FFT spectrum analyzer. |
-| **A/B Box (`Rev` mode)** | Clickless `1 -> 2` router (`Out A / Out B`) or `2 -> 1` in `Rev` mode (`In A / In B` to switch between two guitars). |
-| **Matrix Mixer (`1..32 ch`)** | Dynamic routing matrix displaying connected block names/colors with individual send levels (`-60/+12 dB`) per crosspoint. |
-| **FX Loop** | External hardware insert loop; automatically opens the selected physical `Send` and `Return` channels on your audio interface. |
-| **MIDI Message Block** | Sends customizable lists of `PC`, `CC`, `Note`, `Pitch Bend`, `Pressure`, `Transport`, and `SysEx` messages on module activation (`ON`) and bypass (`OFF`). |
+| **Utility / Routing** | Mono & Stereo Parallel Mixer, Mono & Stereo Feedback Loop, Mono & Stereo UltraFeedback Loop, Mono & Stereo A/B Box (Router), PanBox (Mono → Stereo), Mono & Stereo Matrix Mixer (1–32 ch) |
+| **Dynamics** | Mono & Stereo Noise Gate (with Sidechain Key input & 1.5 ms lookahead) |
+| **EQ / Utility** | Mono & Stereo 9-Band Parametric EQ (with Global Output EQ & hardware profiles) |
+| **Hardware I/O** | Mono & Stereo FX Loop |
+| **MIDI Control** | MIDI Message Block (ON/OFF command lists + optional FAMC master-block link) |
+| **Timing / Utility** | Click (Metronome Mono, publishes time signature to `MasterTempoEngine`) |
+| **Playback / Backing** | Backing Track (Stereo, playlist, `Loop`, `A/B/C/D` sync, `Auto .MID` tempo map, MIDI triggers) |
+| **Looping / Live** | `LOOPER6` (6-Track A/B/C/D Looper, `Auto Pocket`, `WSOLA`, `Auto-Rec`, 12-ch Multi-Out) |
 
 ---
 
-## 5. Spillover (`S/O`), Global (`GLB`) & Radio Groups
+## Default Reserved System CCs (MIDI Channel 1)
 
-| Mode | Shared Across All 128 Presets? | Behavior When Bypassed (`BYP`) | Ideal Use Case |
-| :--- | :---: | :--- | :--- |
-| **Normal** | No (Preset-local) | Muted immediately | Amps, overdrives, wah, song-specific FX |
-| **`S/O`** *(Teal)* | **Yes** (Rig-wide instance) | **Preserves reverb/delay tails** (cuts input while keeping output open until signal drops below `-90 dBFS`, then sleeps CPU) | **Reverbs & Delays** across preset/scene changes |
-| **`GLB`** *(Blue)* | **Yes** (Rig-wide instance) | Muted immediately | Master compressor, Click, Backing Track |
+| Function | Default CC |
+| :--- | :---: |
+| Tuner | `CC 15` |
+| Save Scene | `CC 16` |
+| Save Preset + Rig | `CC 17` |
+| Revert All Scenes & Globals | `CC 18` |
+| Tap Tempo (2–5 taps) | `CC 36` |
 
-- **Exclusive Radio Groups (`Groups`):** Create mutually exclusive groups scoped to either the **Active Preset** or **Rig Global (`S/O`)** modules. Engaging any member automatically bypasses all other members in the group.
----
-
-## 6. Global Click & Synchronized Backing Tracks
-
-- **`Click` (Global Rig):** Always restarts on **beat 1** when unbypassed (`BYP -> ON`) and remains locked across scene and preset switches. Includes Tap Tempo (`2` to `5` taps).
-- **`Backing Track` (Stereo — Global Rig):**
-  - Plays `WAV`, `AIFF`, `FLAC`, `OGG`, `MP3`, and `M4A` files with a saved concert playlist.
-  - **`1-Bar Click Count-In`:** Automatically counts in one full bar of Click at the track's tempo before starting audio playback.
-  - **MIDI Tempo Map (`.mid` & `Auto .MID`):** Attach a standard `.mid` file (or auto-generate one from audio transients via `Auto .MID`) to automate BPM and time-signature changes across the Master and all network Slaves.
+> `LOOPER6` defaults to **MIDI Channel 16** (`CC 100..103` for Sections `A–D`, `CC 104..127` for Tracks `1–6`) and warns on Rig load if another assignment shares that channel.
 
 ---
 
-## 7. Stage Network (`RGMX-NET v2.0`), 32-Ch Multicast & Slave Audio Return
+## Building from Source
 
-Configure via **`Preferences -> Stage Network & FOH Sync`** (UDP Port `47788`):
+### Prerequisites
+- **JUCE 9.0.4** (fetched automatically by CMake when no local copy is detected, or configured via `RigMatrix.jucer` pointing to `../../Downloads/JUCE/modules`).
+- **macOS:** Xcode (full installation, not just Command Line Tools) + optional Projucer (`/Applications/JUCE/Projucer.app`).
+- **Windows:** Visual Studio 2022/2026 (`CMake` or `Builds/VisualStudio2026/`).
 
-### 7.1 Cryptographic Group Isolation & Roles
-- **Band Isolation (`Band Name / SSID` + `Passphrase`):** Authenticated end-to-end via **SipHash-2-4** with ephemeral session keys. Multiple bands sharing the same LAN are completely isolated.
-- **Master / Slave & FOH Mode:** One Master per band (`Master Priority 1 = highest`). Enable **`FOH / Regie Mode`** and check multiple bands (`ON`) to monitor different bands from the right sidebar (`FOH Band:`) while staying locked as a strict Slave.
+### CMake (Cross-Platform — Recommended for CI & Releases)
+```bash
+# macOS (Universal arm64 + x86_64)
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+cmake --build build --config Release --target RigMatrix --parallel
 
-### 7.2 Unicast (Default Plug & Play) vs. Multicast (`Live Stage` 32-Ch)
+# Windows x64 (with ASIO support via JUCE 9.0.4 bundled GPLv3 headers)
+cmake -B build -A x64 -DRIGMATRIX_ENABLE_ASIO=ON
+cmake --build build --config Release --target RigMatrix --parallel
+```
 
-| Feature | Unicast *(Default)* | Multicast *(Wired `Live Stage` LAN Only)* |
-| :--- | :--- | :--- |
-| **Switch Requirement** | Any standard Gigabit switch or direct Ethernet cable (**100% Plug & Play**) | Managed Gigabit switch with **IGMP Snooping + IGMP Querier** enabled |
-| **Audio Slave Limit** | Up to **8 simultaneous audio Slaves** | **Unlimited Slaves** (`239.255.x.y`) |
-| **Audio Bus Width** | `2, 4, 6`, or `8 channels` | Up to **`32 channels`** (`2, 4, 6, 8, 16, 24`, or `32 ch`) |
-| **Audio Resolution** | `16-bit PCM`, `24-bit PCM`, or `32-bit Float` | `16-bit PCM`, `24-bit PCM`, or `32-bit Float` |
-| **Safety Guardrails** | Allowed on LAN (and Wi-Fi if enabled) | **Automatically blocked** on Wi-Fi and `TV / Home` profiles |
+### Automated GitHub Actions Releases
+Pushing a version tag (`v*`, e.g., `git tag v2.4.2 && git push origin v2.4.2`) triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds and publishes:
+- **`RigMatrix-v<version>-macOS-Universal.dmg`** (`arm64` + `x86_64`, ad-hoc signed)
+- **`RigMatrix-v<version>-Windows-x64.zip`** (`ASIO` + `WASAPI` + `VST3`, static CRT)
+- Release notes automatically pulled from `changelog<version>.md`.
 
-### 7.3 Smart Sample-Rate Compatibility (`SR Mismatch`)
-- Every Slave advertises its hardware sample rate to the Master:
-  - **Matching SR (`e.g. 48 kHz == 48 kHz`):** Teal indicator dot; receives **Audio + BPM Clock + MIDI**.
-  - **Mismatched SR (`e.g. hardware locked at 44.1 kHz` against an `88.2 kHz` Master):** Displayed in **white with a red dot and `(44.1k)`** in the Master's sidebar. The Master suppresses audio to that node (freeing a Unicast audio slot) while **continuing to transmit BPM clock and all MIDI events**.
+### macOS (`xcodebuild` Release)
+```bash
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild \
+  -project Builds/MacOSX/RigMatrix.xcodeproj \
+  -scheme "RigMatrix - App" \
+  -configuration Release \
+  -derivedDataPath Builds/MacOSX/DerivedData \
+  build
+```
 
-### 7.4 Master-Controlled Slave Audio Return (`Slave -> Master`)
-- **Centralized Control:** From the Master's right sidebar, assign **`Ret: OFF / 2 ch / 4 ch / 6 ch / 8 ch`** to any compatible online Slave (up to **8 transmitting Slaves** simultaneously).
-- **Anti-Shift Fixed 8-Port Slices:**
-  - Each granted Slave reserves an immutable **8-port slice** on the Master's `Audio Input` (`[SlaveName] In 1..8`) and on the Slave's `Audio Output` (`Return Out 1..8`).
-  - If a Slave disconnects (`Offline`) or is temporarily muted via `Ret: OFF` (`Not used`), **its 8 ports stay locked in place** so other musicians' cables never shift. Reconnecting Slaves automatically reclaim their slot and channel quota.
-  - **`Reset Band Slots` / `Reset Return Slots`:** Appears above `Audio Input` / `Audio Output` whenever inactive (`Offline` or `Ret: OFF`) reserved slices exist, purging only inactive slices without interrupting live audio.
+The built application bundle is output to `Builds/MacOSX/build/Release/RigMatrix.app`.
 
----
+### Windows (Visual Studio 2026)
+1. Open `Builds/VisualStudio2026/RigMatrix.sln` in Visual Studio 2026.
+2. Select configuration **Release | x64**.
+3. Build the **RigMatrix_App** target.
 
-## 8. MIDI Control, FAMC (Axe-Fx II), Pedalboard & Live View
-
-- **MIDI Sync Modes (`Audio / MIDI Setup`):**
-  - **`Standard MIDI`:** 128 CCs, 128 Scenes, plus **`Rig MIDI PC Mapping`** (`File` menu) to map any incoming `PC` to any `Preset + Scene`.
-  - **`Axe-Fx II Sync (FAMC / MFC-101 / RJM)`:** Full bidirectional emulation over dedicated MIDI ports (`82 blocks` with `X/Y` states, `8 Scenes`, live preset/scene name display, and remote chromatic tuner).
-- **MIDI Modifiers & Auto-Engage (`Cmd/Ctrl + M`):**
-  - Touch any parameter knob and press `Cmd/Ctrl + M` (`MIDI Learn`).
-  - Select **`[BYPASS / AUTO-ENGAGE]`** to engage an effect automatically when an expression pedal moves (`CC >= 1`) and bypass it after **`Off Delay (ms)`** when returned to `0`.
-- **Stage Views:**
-  - **`GRAPH`:** Full modular routing canvas.
-  - **`PEDALBOARD`:** Visual stompbox layout with HD plugin UI snapshots (`S / M / L / XL` card sizes).
-  - **`LIVE VIEW` (`Cmd/Ctrl + L`):** High-contrast stage view with large Preset/Scene display, touch scene pads, and a full-screen galvanometer tuner (`TUNER`).
-
----
-
-## 9. Universal Keyboard Shortcuts
-
-*(Active globally—even when a floating third-party VST3/AU plugin window has keyboard focus).*
-
-| Shortcut | Action |
-| :--- | :--- |
-| **`Cmd/Ctrl + N`** | New blank Rig (with unsaved changes check) |
-| **`Cmd/Ctrl + O`** | Open `.rigmatrix` file |
-| **`Cmd/Ctrl + S`** | Save active `.rigmatrix` file |
-| **`Shift + Cmd/Ctrl + S`** | Save Rig As... |
-| **`Cmd/Ctrl + Z`** | Undo last graph action |
-| **`Shift + Cmd/Ctrl + Z`** | Redo last undone action |
-| **`Cmd/Ctrl + R`** | Rename active Preset |
-| **`Shift + Cmd/Ctrl + R`** | Rename active Scene |
-| **`Cmd/Ctrl + L`** | Toggle **Live View** |
-| **`Cmd/Ctrl + F`** | Toggle **Fullscreen** |
-| **`Cmd/Ctrl + M`** | Open **MIDI Learn** for last touched parameter |
-| **`Esc`** | Exit Tuner or Fullscreen mode |
+### Regenerating Project Files (after adding sources/assets)
+```bash
+/Applications/JUCE/Projucer.app/Contents/MacOS/Projucer --resave RigMatrix.jucer
+```
 
 ---
 
-## 🎨 10 Views for the Same Preset / Scene (`001 - Clean` / `002 - Leslie`)
+## Repository Guide
 
-| **1. GRAPH View (Node Routing & Telemetry)** | **2. PEDALBOARD View (HD Snapshots S/M/L/XL)** |
-| :---: | :---: |
-| ![GRAPH View](docs/screenshots/view_graph.png) | ![PEDALBOARD View](docs/screenshots/view_pedalboard.png) |
-| *Free nodal wiring, global S/O & GLB blocks, MIDI, P/E-Core CPU & Stage Network* | *Rack/pedalboard view with live HD plugin snapshots and FAMC block codes* |
-
-| **3. LIVE VIEW — Axe-Fx II / FAMC Mode (8 Scenes)** | **4. LIVE VIEW — Standard MIDI Mode (128 Scenes)** |
-| :---: | :---: |
-| ![Live View 8 Scenes](docs/screenshots/view_live_8.png) | ![Live View 128 Scenes](docs/screenshots/view_live_128.png) |
-| *Giant stage scene grid synced to controller + galvanometer tuner* | *Direct access to up to 128 scenes per preset in Standard MIDI mode* |
+- [`Source/`](Source/) — All C++ / Objective-C++ DSP, networking, MIDI, and UI sources (documented with English headers and docstrings).
+- [`docs/`](docs/) — Complete illustrated manuals (`MANUAL_EN`, `MANUAL_FR` in Markdown and embedded HTML), SVG diagrams (`docs/assets/`), and UI screenshots (`docs/screenshots/`).
+- [`RFC-RGMX-001.txt`](RFC-RGMX-001.txt) & [`rgmx_wire_format.h`](rgmx_wire_format.h) — Open `RGMX-NET` stage network wire-format specification and C header.
+- [`ARCHITECTURE_INVARIANTS.md`](ARCHITECTURE_INVARIANTS.md) — Critical design invariants for scenes, `<RIG_GLOBAL>`, plugin pooling, Stage Network, FAMC SysEx, and `LOOPER6`.
+- [`changelog2.4.2.md`](changelog2.4.2.md) — Unified release notes for v2.4.2.
+- [`CMakeLists.txt`](CMakeLists.txt) — Cross-platform CMake build (macOS Universal & Windows x64 with ASIO).
+- [`.github/workflows/release.yml`](.github/workflows/release.yml) — Automated dual-platform GitHub Release workflow.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — Engineering rules, real-time constraints, and PR checklist.
+- [`LICENSE`](LICENSE) — GNU General Public License v3.0.
 
 ---
 
-## ☕ Support the Project
+## Contributing
 
-**RigMatrix** is developed by **DoudMusic** — *an app for guitarists, designed by a guitarist*.  
-If RigMatrix helps you on stage or in the studio, you can support development via [PayPal](https://paypal.me/edouardbray).
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [ARCHITECTURE_INVARIANTS.md](ARCHITECTURE_INVARIANTS.md) carefully before submitting a pull request—especially regarding lock-free audio processing, `.rigmatrix` backward compatibility, and hardware-calibrated FAMC SysEx behavior.
+
+## License
+
+RigMatrix is released under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE](LICENSE) for full terms. This matches the open-source license requirements of the JUCE 9 framework and the GPLv3-licensed Steinberg ASIO SDK headers bundled with JUCE 9 (ASIO is a trademark of Steinberg Media Technologies GmbH).

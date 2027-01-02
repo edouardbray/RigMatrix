@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191d26"/>
+      <stop offset="100%" stop-color="#11141a"/>
+    </linearGradient>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ec46a"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="510" rx="14" fill="url(#bg4)" stroke="#2a3140" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#2ec4b6" font-size="16" font-weight="700">LOOPER6 — 6 COLORED TRACKS × 4 SECTIONS (A/B/C/D), MASTER GRID &amp; AUTO-REC</text>
+  <text x="28" y="54" fill="#8b95a5" font-size="12">24 stereo loop slots • Lock-free RT engine • MIDI Ch 16 (default, System Ch excluded) • CC 100..127</text>
+
+  <!-- Sections bar -->
+  <g font-size="11.5" font-weight="700">
+    <rect x="28" y="68" width="60" height="28" rx="6" fill="#2ec4b6"/><text x="58" y="86" text-anchor="middle" fill="#0d1117">A</text>
+    <rect x="96" y="68" width="60" height="28" rx="6" fill="#232a36" stroke="#4ea8de"/><text x="126" y="86" text-anchor="middle" fill="#4ea8de">B</text>
+    <rect x="164" y="68" width="60" height="28" rx="6" fill="#232a36" stroke="#ff9f1c"/><text x="194" y="86" text-anchor="middle" fill="#ff9f1c">C</text>
+    <rect x="232" y="68" width="60" height="28" rx="6" fill="#232a36" stroke="#9b5de5"/><text x="262" y="86" text-anchor="middle" fill="#b78aff">D</text>
+  </g>
+  <path d="M 296 82 L 348 82" fill="none" stroke="#2ec46a" stroke-width="2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+  <rect x="352" y="68" width="234" height="28" rx="6" fill="#182722" stroke="#2ec46a"/>
+  <text x="469" y="86" text-anchor="middle" fill="#2ec46a" font-size="11" font-weight="700">SectionSyncBus ↔ BackingTrack Loop</text>
+  <rect x="602" y="68" width="166" height="28" rx="6" fill="#222834" stroke="#364054"/>
+  <text x="685" y="86" text-anchor="middle" fill="#d0d7e2" font-size="10.5">Mono In • Multi-Out 12ch</text>
+  <rect x="780" y="68" width="172" height="28" rx="6" fill="#222834" stroke="#364054"/>
+  <text x="866" y="86" text-anchor="middle" fill="#e9c46a" font-size="10.5">Start Sync: Instant / Next Bar</text>
+
+  <!-- Overlaid Master Waveform Display -->
+  <rect x="28" y="108" width="924" height="122" rx="10" fill="#0d1016" stroke="#2d3546" stroke-width="1.5"/>
+  <text x="42" y="127" fill="#c7d0dd" font-size="11" font-weight="700">OVERLAID WAVEFORM DISPLAY — Selected: TRK 1 (2 bars)   [Ref: TRK 2 — 4 bars Master Grid]</text>
+
+  <!-- Bar Grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+    <line x1="259" y1="134" x2="259" y2="218"/>
+    <line x1="490" y1="134" x2="490" y2="218"/>
+    <line x1="721" y1="134" x2="721" y2="218"/>
+  </g>
+  <g fill="#7d8797" font-size="10" font-weight="700">
+    <text x="44" y="144">1</text>
+    <text x="265" y="144">2</text>
+    <text x="496" y="144">3</text>
+    <text x="727" y="144">4</text>
+  </g>
+
+  <!-- Master Loop Watermark (TRK 2 - Sky Blue, 100% width = 4 bars) -->
+  <path d="M 42 178 Q 75 148 108 178 T 174 178 T 240 178 T 306 178 T 372 178 T 438 178 T 504 178 T 570 178 T 636 178 T 702 178 T 768 178 T 834 178 T 900 178 L 938 178" fill="none" stroke="#4ea8de" stroke-opacity="0.35" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 42 178 Q 75 154 108 178 T 174 178 T 240 178 T 306 178 T 372 178 T 438 178 T 504 178 T 570 178 T 636 178 T 702 178 T 768 178 T 834 178 T 900 178 L 938 178" fill="none" stroke="#4ea8de" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- Selected Loop at real scale (TRK 1 - Turquoise, 50% width = 2 bars) -->
+  <rect x="42" y="148" width="448" height="60" rx="4" fill="#2ec4b6" fill-opacity="0.09" stroke="#2ec4b6" stroke-opacity="0.5" stroke-dasharray="4 3"/>
+  <path d="M 42 178 Q 62 152 82 178 T 122 178 T 162 178 T 202 178 T 242 178 T 282 178 T 322 178 T 362 178 T 402 178 T 442 178 T 488 178" fill="none" stroke="#2ec4b6" stroke-opacity="0.9" stroke-width="12" stroke-linecap="round"/>
+  <line x1="490" y1="142" x2="490" y2="218" stroke="#2ec4b6" stroke-width="1.5"/>
+
+  <!-- Double Playhead -->
+  <line x1="342" y1="132" x2="342" y2="220" stroke="#2ec4b6" stroke-width="2.6"/>
+  <polygon points="336,132 348,132 342,140" fill="#2ec4b6"/>
+  <text x="349" y="213" fill="#2ec4b6" font-size="9.5" font-weight="700">TRK 1</text>
+
+  <line x1="654" y1="132" x2="654" y2="220" stroke="#4ea8de" stroke-width="2"/>
+  <polygon points="648,132 660,132 654,140" fill="#4ea8de"/>
+  <text x="661" y="213" fill="#8ecae6" font-size="9.5" font-weight="700">Ref TRK 2</text>
+
+  <!-- 6 Colored Track Strips -->
+  <g font-size="10.5">
+    <!-- TRK 1 -->
+    <rect x="28" y="244" width="144" height="122" rx="8" fill="#1b2029" stroke="#2ec4b6" stroke-width="1.8"/>
+    <rect x="28" y="244" width="144" height="6" rx="3" fill="#2ec4b6"/>
+    <text x="40" y="266" fill="#2ec4b6" font-size="11.5" font-weight="700">TRK 1 • #2ec4b6</text>
+    <rect x="40" y="274" width="120" height="5" rx="2" fill="#0b0d11"/><rect x="40" y="274" width="80" height="5" rx="2" fill="#2ec4b6"/>
+    <text x="40" y="298" fill="#d0d7e2">SEL • REC • OVD</text>
+    <text x="40" y="314" fill="#9aa7b8">DEL / UNDO • PLAY</text>
+    <text x="40" y="332" fill="#7e8a9c">Audio out: 1-2 • Pan</text>
+    <text x="40" y="352" fill="#2ec4b6" font-size="9.5">CC 104–107 (4 bars/2)</text>
+
+    <!-- TRK 2 -->
+    <rect x="184" y="244" width="144" height="122" rx="8" fill="#1b2029" stroke="#4ea8de" stroke-width="1.5"/>
+    <rect x="184" y="244" width="144" height="6" rx="3" fill="#4ea8de"/>
+    <text x="196" y="266" fill="#4ea8de" font-size="11.5" font-weight="700">TRK 2 • #4ea8de</text>
+    <rect x="196" y="274" width="120" height="5" rx="2" fill="#0b0d11"/><rect x="196" y="274" width="76" height="5" rx="2" fill="#4ea8de"/>
+    <text x="196" y="298" fill="#d0d7e2">Master Ref (4 bars)</text>
+    <text x="196" y="314" fill="#9aa7b8">Phantom advance on</text>
+    <text x="196" y="330" fill="#9aa7b8">STOP (keeps grid!)</text>
+    <text x="196" y="352" fill="#4ea8de" font-size="9.5">CC 108–111 • Out 3-4</text>
+
+    <!-- TRK 3 -->
+    <rect x="340" y="244" width="144" height="122" rx="8" fill="#1b2029" stroke="#ff9f1c" stroke-width="1.5"/>
+    <rect x="340" y="244" width="144" height="6" rx="3" fill="#ff9f1c"/>
+    <text x="352" y="266" fill="#ff9f1c" font-size="11.5" font-weight="700">TRK 3 • #ff9f1c</text>
+    <rect x="352" y="274" width="120" height="5" rx="2" fill="#0b0d11"/><rect x="352" y="274" width="42" height="5" rx="2" fill="#ff9f1c"/>
+    <text x="352" y="298" fill="#d0d7e2">Slots A / B / C / D</text>
+    <text x="352" y="314" fill="#9aa7b8">Next-sec REC pre-arm</text>
+    <text x="352" y="330" fill="#9aa7b8">5 ms fade-out BYP</text>
+    <text x="352" y="352" fill="#ff9f1c" font-size="9.5">CC 112–115 • Out 5-6</text>
+
+    <!-- TRK 4 -->
+    <rect x="496" y="244" width="144" height="122" rx="8" fill="#1b2029" stroke="#e9c46a" stroke-width="1.5"/>
+    <rect x="496" y="244" width="144" height="6" rx="3" fill="#e9c46a"/>
+    <text x="508" y="266" fill="#e9c46a" font-size="11.5" font-weight="700">TRK 4 • #e9c46a</text>
+    <rect x="508" y="274" width="120" height="5" rx="2" fill="#0b0d11"/><rect x="508" y="274" width="94" height="5" rx="2" fill="#e9c46a"/>
+    <text x="508" y="298" fill="#d0d7e2">Double-tap &lt;300ms</text>
+    <text x="508" y="314" fill="#9aa7b8">immediate STOP / DEL</text>
+    <text x="508" y="330" fill="#9aa7b8">Single tap = bar end</text>
+    <text x="508" y="352" fill="#e9c46a" font-size="9.5">CC 116–119 • Out 7-8</text>
+
+    <!-- TRK 5 -->
+    <rect x="652" y="244" width="144" height="122" rx="8" fill="#1b2029" stroke="#9b5de5" stroke-width="1.5"/>
+    <rect x="652" y="244" width="144" height="6" rx="3" fill="#9b5de5"/>
+    <text x="664" y="266" fill="#b78aff" font-size="11.5" font-weight="700">TRK 5 • #9b5de5</text>
+    <rect x="664" y="274" width="120" height="5" rx="2" fill="#0b0d11"/><rect x="664" y="274" width="28" height="5" rx="2" fill="#9b5de5"/>
+    <text x="664" y="298" fill="#d0d7e2">Sel. Track Volume</text>
+    <text x="664" y="314" fill="#9aa7b8">Sel. Track Pan</text>
+    <text x="664" y="330" fill="#ff9f1c">● Soft-takeover dot</text>
+    <text x="664" y="352" fill="#b78aff" font-size="9.5">CC 120–123 • Out 9-10</text>
+
+    <!-- TRK 6 -->
+    <rect x="808" y="244" width="144" height="122" rx="8" fill="#1b2029" stroke="#f15bb5" stroke-width="1.5"/>
+    <rect x="808" y="244" width="144" height="6" rx="3" fill="#f15bb5"/>
+    <text x="820" y="266" fill="#f15bb5" font-size="11.5" font-weight="700">TRK 6 • #f15bb5</text>
+    <rect x="820" y="274" width="120" height="5" rx="2" fill="#0b0d11"/><rect x="820" y="274" width="60" height="5" rx="2" fill="#f15bb5"/>
+    <text x="820" y="298" fill="#d0d7e2">Overdub + Undo</text>
+    <text x="820" y="314" fill="#9aa7b8">up to 32 bars / slot</text>
+    <text x="820" y="330" fill="#9aa7b8">Never sleeps in S/O</text>
+    <text x="820" y="352" fill="#f15bb5" font-size="9.5">CC 124–127 • Out 11-12</text>
+  </g>
+
+  <!-- Bottom DSP boxes: Auto Pocket / WSOLA / Auto-Rec -->
+  <rect x="28" y="384" width="298" height="106" rx="9" fill="#18212b" stroke="#4ea8de" stroke-width="1.4"/>
+  <text x="44" y="406" fill="#4ea8de" font-size="12" font-weight="700">Quantize &amp; Auto Pocket (Feel)</text>
+  <text x="44" y="426" fill="#d0d7e2" font-size="10.8">Modes: Off • Bar Only • 1/8 • 1/16</text>
+  <text x="44" y="444" fill="#a8b2c1" font-size="10.2">HPF &gt; 1.8 kHz onset detector • Strength 0–100%</text>
+  <text x="44" y="460" fill="#2ec4b6" font-size="10.2">±18 ms deadzone around median laid-back pocket</text>
+  <text x="44" y="476" fill="#8b95a5" font-size="9.8">Pre-quantized raw take kept for instant UNDO</text>
+
+  <rect x="342" y="384" width="296" height="106" rx="9" fill="#221c2c" stroke="#9b5de5" stroke-width="1.4"/>
+  <text x="358" y="406" fill="#b78aff" font-size="12" font-weight="700">Auto WSOLA Keep-Pitch Stretch</text>
+  <text x="358" y="426" fill="#d0d7e2" font-size="10.8">Engages when |BPM − recBPM| ≥ 0.05 (0.5×–2.0×)</text>
+  <text x="358" y="444" fill="#a8b2c1" font-size="10.2">64 ms grain • 32 ms hop • ±13 ms phase search</text>
+  <text x="358" y="460" fill="#b78aff" font-size="10.2">Exact Hann complement: wB = 1.0 − wA</text>
+  <text x="358" y="476" fill="#8b95a5" font-size="9.8">Zero pitch shift on guitar; 1:1 bypass if same BPM</text>
+
+  <rect x="654" y="384" width="298" height="106" rx="9" fill="#172721" stroke="#2ec46a" stroke-width="1.4"/>
+  <circle cx="928" cy="401" r="6" fill="#2ec46a"/>
+  <text x="670" y="406" fill="#2ec46a" font-size="12" font-weight="700">Auto-Rec (Off by default)</text>
+  <text x="670" y="426" fill="#d0d7e2" font-size="10.8">120 Hz–2.5 kHz bandpass • 45 ms hold • -55..-10 dB</text>
+  <text x="670" y="444" fill="#a8b2c1" font-size="10.2">Beat 1: snaps to bar start (zero empty bar)</text>
+  <text x="670" y="460" fill="#2ec46a" font-size="10.2">+ Pickup: stores anacrusis at end of loop</text>
+  <text x="670" y="476" fill="#8b95a5" font-size="9.8">Ignores pick clicks &amp; left-hand noise • "WAIT..."</text>
+</svg>
